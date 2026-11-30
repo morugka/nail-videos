@@ -57,17 +57,17 @@ diamond_line(cx - tw / 2 - 4, cx + tw / 2 + 4, ly + 108 * s, GOLD, cx)
 
 # --- title, bottom-right, right-aligned ---
 ft = font("Cinzel.ttf", 78)
-fi = font("Cormorant-Italic.ttf", 88)
+fi = font("Cinzel.ttf", 78)
 fsub = font("Cormorant.ttf", 21)
 y = 1010 * s
 w = spaced_width("ICE", ft, 8)
 spaced(right - w, y, "ICE", ft, IVORY, 8)
-q = d.textlength("Queen", font=fi)
-d.text((right - q, y + 72 * s), "Queen", font=fi, fill=GOLD_LIGHT)
+q = spaced_width("QUEEN", fi, 8)
+spaced(right - q, y + 92 * s, "QUEEN", fi, GOLD_LIGHT, 8)
 sub = "НАРОЩУВАННЯ · СТИЛЕТ"
 w = spaced_width(sub, fsub, 3)
-spaced(right - w, y + 200 * s, sub, fsub, GOLD, 3)
-diamond_line(right - 110 * s, right, y + 245 * s, GOLD, right - 110 * s)
+spaced(right - w, y + 222 * s, sub, fsub, GOLD, 3)
+diamond_line(right - 110 * s, right, y + 266 * s, GOLD, right - 110 * s)
 
 img.save(dst, quality=95)
 img.resize((1080, 1350), Image.LANCZOS).save(dst.replace(".jpg", "_1080.jpg"), quality=95)
