@@ -7,7 +7,7 @@ Config.setOverwriteOutput(true);
 // In Claude cloud sessions Remotion can't download its own browser, so use the pre-installed one
 const shellDir = "/opt/pw-browsers";
 if (existsSync(shellDir)) {
-  const dir = readdirSync(shellDir).find((d) => d.startsWith("chromium_headless_shell"));
+  const dir = readdirSync(shellDir).find((d) => /^chromium_headless_shell-\d+$/.test(d));
   if (dir) {
     const sub = readdirSync(`${shellDir}/${dir}`).find((d) =>
       existsSync(`${shellDir}/${dir}/${d}/chrome-headless-shell`),
