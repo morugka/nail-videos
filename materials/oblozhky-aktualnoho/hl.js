@@ -1,6 +1,6 @@
 const { chromium } = require('playwright'); const dir=process.argv[2];
 const items = [
- ['navchannia', 'Старт<br>без страху', 'курс', 118, 70],
+ ['navchannia', 'Старт<br>без страху', 'курс', 118, 92],
  ['pro-mene', 'Про<br>мене', '', 135],
  ['vidguky', 'Відгуки', '', 135],
  ['naroshchuvannia', 'Нарощування', '', 96],
