@@ -20,7 +20,7 @@ html,body{margin:0;width:720px;height:1280px;background:transparent}
 .s{margin-top:18px;font-family:'Cormorant Garamond';font-weight:700;font-size:38px;color:#e9c98a;text-transform:uppercase;letter-spacing:3px;text-shadow:0 2px 4px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.7)}
 </style></head><body>${c.g?`<div class="g"></div>`:`<div class="t"><div class="m">${c.main}</div><div class="d"><span></span></div>${c.sub?`<div class="s">${c.sub}</div>`:''}</div>`}</body></html>`;
 (async()=>{
-  const b = await chromium.launch(); const p = await b.newPage({viewport:{width:720,height:1280}});
+  const b = await chromium.launch(); const p = await b.newPage({viewport:{width:720,height:1280},deviceScaleFactor:1.5});
   for (let i=0;i<cards.length;i++){ await p.setContent(html(cards[i]),{waitUntil:'networkidle'}); await p.evaluate(()=>document.fonts.ready);
     await p.screenshot({path:`${out}/c${i+1}.png`,omitBackground:true}); }
   await b.close();
