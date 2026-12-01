@@ -1,6 +1,6 @@
 const { chromium } = require('playwright'); const dir=process.argv[2];
 const items = [
- ['navchannia', 'Курс', 'старт без страху', 150],
+ ['navchannia', 'Старт<br>без страху', 'курс', 118, 70],
  ['pro-mene', 'Про<br>мене', '', 135],
  ['vidguky', 'Відгуки', '', 135],
  ['naroshchuvannia', 'Нарощування', '', 96],
@@ -21,9 +21,9 @@ const css=`*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;hei
 .d:before,.d:after{content:"";flex:1;height:3px;background:#e0bf82}.d span{width:13px;height:13px;background:#e0bf82;transform:rotate(45deg)}
 .s{margin-top:26px;font-family:'Cormorant Garamond';font-weight:700;font-size:54px;letter-spacing:4px;color:#e9c98a;text-transform:uppercase}`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1080}});
-for(const [n,m,s,F] of items){
+for(const [n,m,s,F,SS] of items){
 
 const fs=F;
- const html=`<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet"><style>${css}</style></head><body><div class="c"><div class="ring"></div><div class="m" style="font-size:${fs}px">${m}</div><div class="d"><span></span></div>${s?`<div class="s">${s}</div>`:''}</div></body></html>`;
+ const html=`<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet"><style>${css}</style></head><body><div class="c"><div class="ring"></div><div class="m" style="font-size:${fs}px">${m}</div><div class="d"><span></span></div>${s?`<div class="s" style="${SS?'font-size:'+SS+'px;letter-spacing:10px':''}">${s}</div>`:''}</div></body></html>`;
  await p.setContent(html,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`${dir}/${n}.png`});}
 await b.close();})();
