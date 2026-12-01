@@ -7,6 +7,7 @@ const items = [
  ['naroshchuvannia-b', 'Наро&shy;щування', 'nails', 96],
  ['dovzhyna', 'Довжина', '', 135],
  ['dyzainy', 'Дизайни', '', 135],
+ ['palitra', 'Палітра', '', 135],
  ['prais', 'Прайс', '', 150],
  ['do-pislia', 'До /<br>після', '', 135],
  ['yak-znaity', 'Як<br>знайти', '', 128],
