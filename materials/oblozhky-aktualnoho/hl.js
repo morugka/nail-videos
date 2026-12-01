@@ -18,8 +18,8 @@ const css=`*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;hei
 .s{margin-top:26px;font-family:'Cormorant Garamond';font-weight:700;font-size:54px;letter-spacing:4px;color:#e9c98a;text-transform:uppercase}`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1080}});
 for(const [n,m,s] of items){
- const len=Math.max(...m.replace(/&shy;/g,'').split('<br>').map(x=>x.length));
- const fs = len>=11?86: len>=8?120: len>=7?150:190;
- const html=`<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet"><style>${css}</style></head><body><div class="c"><div class="ring"></div><div class="m" style="font-size:${fs}px">${m.replace('Наро&shy;щування','Нарощування')}</div><div class="d"><span></span></div>${s?`<div class="s">${s}</div>`:''}</div></body></html>`;
+ const len=Math.max(...m.replace(/&shy;/g,'').split('<br>').map(x=>x.length)); let fs; if(n==='naroshchuvannia') fs=135;
+if(fs===undefined) fs = len>=11?86: len>=8?120: len>=7?150:190;
+ const html=`<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet"><style>${css}</style></head><body><div class="c"><div class="ring"></div><div class="m" style="font-size:${fs}px">${m.replace('Наро&shy;щування','Наро-<br>щування')}</div><div class="d"><span></span></div>${s?`<div class="s">${s}</div>`:''}</div></body></html>`;
  await p.setContent(html,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`${dir}/${n}.png`});}
 await b.close();})();
