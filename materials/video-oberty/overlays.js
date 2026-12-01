@@ -11,8 +11,8 @@ const html = c => `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@500&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;width:720px;height:1280px;background:transparent}
-.g{position:absolute;left:0;right:0;bottom:0;height:480px;background:linear-gradient(to bottom,rgba(10,12,16,0) 0%,rgba(10,12,16,.55) 35%,rgba(10,12,16,.82) 100%)}
-.t{position:absolute;left:40px;right:40px;top:1000px;transform:translateY(-50%);text-align:center}
+.g{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(to bottom,rgba(13,15,19,0) 0%,rgba(13,15,19,.55) 30%,rgba(13,15,19,.92) 52%,rgba(13,15,19,1) 60%,rgba(13,15,19,1) 100%)}
+.t{position:absolute;left:40px;right:40px;top:900px;transform:translateY(-50%);text-align:center}
 .m{font-family:'Cormorant Garamond';font-weight:600;font-size:60px;line-height:1.02;color:#f1e8da;text-transform:uppercase;letter-spacing:1px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .d{display:flex;align-items:center;justify-content:center;gap:12px;width:300px;margin:22px auto 0}
 .d:before,.d:after{content:"";flex:1;height:2px;background:#c9a96e}
