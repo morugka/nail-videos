@@ -1,0 +1,4 @@
+const { chromium } = require('playwright'); const dir=process.argv[2];
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
+for (const t of ['До','Після']){await p.setContent(`<html><head><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet"></head><body style="margin:0;background:transparent"><div style="position:absolute;left:0;right:0;top:230px;text-align:center"><span style="display:inline-block;padding:20px 60px;background:rgba(13,15,19,.72);border:3px solid rgba(224,191,130,.8);border-radius:60px;font-family:'Cormorant Garamond';font-weight:700;font-size:80px;letter-spacing:10px;color:#fffaf2;text-transform:uppercase">${t}</span></div></body></html>`,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`${dir}/lab_${t==='До'?'do':'pislia'}.png`,omitBackground:true});}
+await b.close();})();
