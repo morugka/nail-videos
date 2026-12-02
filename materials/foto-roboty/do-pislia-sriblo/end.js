@@ -11,8 +11,8 @@ const html=`<!doctype html><html><head><meta charset="utf-8"><base href="file://
 .box{margin-top:110px;padding:40px 40px;border:2px solid rgba(224,191,130,.55);border-radius:36px;background:rgba(13,15,19,.5);font-family:'Montserrat';font-size:40px;line-height:1.45;color:#efe6d8}
 .box b{color:#fffaf2;font-weight:600}
 </style></head><body><div class="bg"></div><div class="c">
-<div class="m">Хочеш<br>так само?</div><div class="d"><span></span></div>
-<div class="s">запис — у шапці профілю</div>
-<div class="box">Майстрам: навчу так само 🤍<br><b>курс «Старт без страху»</b><br>попередній запис — там же</div>
+<div class="m">Зроблю<br>тонко</div><div class="d"><span></span></div>
+<div class="s" style="font-size:62px">і тебе навчу так само</div>
+<div class="box">💅 Запис на манікюр<br>🎓 Курс <b>«Старт без страху»</b><br><span style="color:#e9c98a">— у шапці профілю</span></div>
 </div></body></html>`;
 require('fs').writeFileSync(`${dir}/end.html`,html);await p.goto(`file://${dir}/end.html`,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:`${dir}/end.png`});await b.close();})();
