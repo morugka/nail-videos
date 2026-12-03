@@ -5,7 +5,7 @@ const slides=[
  {img:U+'c63a3de4-image.jpg',pos:'50% 40%',t:'Клієнтки, записи,<br>втома, сто справ…',s:'Я так сховалась у буднях,'},
  {img:U+'6a4a73cd-image.jpg',pos:'50% 45%',t:'що навіть не помітила<br>головного'},
  {card:S+'/scale-band.jpg',t:'Я — у менторській<br>програмі THE SCALE 🤍',s:'від @kharchenko_tetianaa'},
- {img:'/home/user/nail-videos/materials/storytelling-scale/storis/foto-sriblo.jpg',pos:'50% 50%',t:'Роки практики й навчання —',s:'і тепер я вчуся ділитися цим з іншими'},
+ {img:'/home/user/nail-videos/materials/storytelling-scale/storis/foto-temni-4.jpg',pos:'50% 50%',st:'transform:translateY(-170px) scale(1.1)',t:'Роки практики й навчання —',s:'і тепер я вчуся ділитися цим з іншими'},
  {img:U+'8d814fd7-image.jpg',pos:'50% 65%',t:'Це перший крок.',s:'Маленький, але дуже важливий'},
  {img:U+'fa7b92c0-image.jpg',pos:'50% 45%',t:'Не знецінюй свої перемоги.<br>Навіть тихі.',s:'Зупинись. Поміть. Порадій 🤍'},
 ];
@@ -25,7 +25,7 @@ const css=`*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1
 .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(224,191,130,.16),transparent 60%)}`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
 for(const [i,s] of slides.entries()){
- const media=s.card?`<div class="glow"></div><div class="card"><img src="file://${s.card}"></div>`:`<img class="bg" src="file://${s.img}" style="object-position:${s.pos}"><div class="g"></div>`;
+ const media=s.card?`<div class="glow"></div><div class="card"><img src="file://${s.card}"></div>`:`<img class="bg" src="file://${s.img}" style="object-position:${s.pos};${s.st||''}"><div class="g"></div>`;
  const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500&display=swap" rel="stylesheet"><style>${css}</style></head><body>${media}
  <div class="h">@MORUGA_NAILART</div>
  <div class="tx">${s.k?`<div class="k">${s.k}</div>`:''}<div class="t">${s.t}</div>${s.s?`<div class="d"><i></i></div><div class="s">${s.s}</div>`:''}</div>
