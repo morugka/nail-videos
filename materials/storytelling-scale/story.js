@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const U='/root/.claude/uploads/af997042-3343-5562-bf8c-49bc7361eac8/', S=process.argv[2], OUT=process.argv[3];
 const slides=[
- {img:U+'d8ec5575-image.jpg',pos:'50% 30%',k:'історія',t:'Я ледь не пропустила,<br>як збулась моя мрія'},
+ {img:U+'82b55645-image.png',pos:'50% 40%',k:'історія',t:'Я ледь не пропустила,<br>як збулась моя мрія'},
  {img:U+'c63a3de4-image.jpg',pos:'50% 40%',t:'Клієнтки, записи,<br>втома, сто справ…',s:'Я так сховалась у буднях,'},
  {img:U+'6a4a73cd-image.jpg',pos:'50% 45%',t:'що навіть не помітила<br>головного'},
  {card:S+'/scale-band.jpg',t:'Я — у менторській<br>програмі THE SCALE 🤍',s:'від @kharchenko_tetianaa'},
