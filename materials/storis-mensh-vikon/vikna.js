@@ -1,7 +1,7 @@
 const { chromium } = require('playwright'); const fs=require('fs');
 const U='/root/.claude/uploads/af997042-3343-5562-bf8c-49bc7361eac8/', OUT=process.argv[2], S=process.argv[3];
 const slides=[
- {img:U+'82b55645-image.png',pos:'50% 30%',lg:'left:auto;right:70px;transform:none;top:240px',k:'важлива новина',t:'Робочих годин<br>і віконець<br>стане менше',s:'Частину часу тепер забирає навчання<br>і підготовка мого курсу 🤍'},
+ {L:1,img:OUT+'/fon-novyi-rik.jpg',pos:'50% 50%',k:'важлива новина',t:'Робочих годин<br>і віконець<br>стане менше',s:'Частину часу тепер забирає навчання<br>і підготовка мого курсу 🤍'},
  {img:U+'c10070fb-image.jpg',pos:'50% 40%',st:'transform:translateY(-120px)',k:'запис відкритий',t:'Встигни зайняти<br>зручні віконця',s:'Пиши в директ або тисни на посилання ↓',space:1},
 ];
 const css=`*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#0d0f13;overflow:hidden;position:relative}
@@ -14,10 +14,11 @@ const css=`*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1
 .t{font-family:'Cormorant Garamond';font-weight:700;font-size:92px;line-height:1.02;text-transform:uppercase;text-shadow:0 3px 20px rgba(0,0,0,.65)}
 .d{display:flex;align-items:center;justify-content:center;gap:16px;width:320px;margin:34px auto}
 .d:before,.d:after{content:"";flex:1;height:2px;background:#e0bf82}.d i{width:12px;height:12px;background:#e0bf82;transform:rotate(45deg)}
+.L .top,.L .g{display:none}.L .card{z-index:1}.L .tx,.L .logo{z-index:2}.L .card{position:absolute;left:80px;right:80px;top:560px;height:860px;background:rgba(255,250,243,.86);backdrop-filter:blur(6px);border:2px solid rgba(190,150,90,.55);border-radius:30px;box-shadow:0 20px 60px rgba(120,90,50,.18)}.L .logo{top:610px;filter:brightness(.78) saturate(1.2);width:200px}.L .tx{top:830px;bottom:auto!important;color:#2b241e}.L .k{color:#a67c3d}.L .t{font-size:84px;text-shadow:none;color:#2b241e}.L .d:before,.L .d:after,.L .d i{background:#b8914f}.L .s{color:#4a3d31;text-shadow:none;font-size:46px}
 .s{font-family:'Cormorant Garamond';font-weight:600;font-style:italic;font-size:50px;line-height:1.18;color:#f4ecdf;text-shadow:0 2px 14px rgba(0,0,0,.7)}`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
 for(const [i,s] of slides.entries()){
- const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Montserrat:wght@500&display=swap" rel="stylesheet"><style>${css}</style></head><body>
+ const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600&family=Montserrat:wght@500&display=swap" rel="stylesheet"><style>${css}</style></head><body class="${s.L?'L':''}">${s.L?'<div class="card"></div>':''}
  <img class="bg" src="file://${s.img}" style="object-position:${s.pos};${s.st||''}"><div class="top"></div><div class="g"></div>
  <img class="logo" src="file://${OUT}/logo-km.png" style="${s.lg||''}">
  <div class="tx" style="bottom:${s.space?430:340}px"><div class="k">${s.k}</div><div class="t">${s.t}</div><div class="d"><i></i></div><div class="s">${s.s}</div></div></body></html>`;
