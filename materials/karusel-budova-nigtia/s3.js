@@ -11,7 +11,7 @@ img{position:absolute;inset:0;width:100%;height:100%}
 .n{position:absolute;bottom:38px;left:0;right:0;text-align:center;font-family:Montserrat;font-size:24px;letter-spacing:.3em;color:${G}}
 </style></head><body><img src="file://${D}/spyleno-foto.jpg"><div class="gr"></div>
 <svg style="position:absolute;inset:0" width="1080" height="1350"><circle cx="560" cy="625" r="9" fill="${G}"/><circle cx="560" cy="625" r="26" fill="none" stroke="${G}" stroke-width="2.5"/><line x1="560" y1="651" x2="560" y2="985" stroke="${G}" stroke-width="2.5"/></svg>
-<div class="w"><div class="t">Спиляний дорсальний шар</div><div class="d"><i></i></div><div class="s">Пластина тоншає → <b>просвічує ложе</b><br>Покриття тримається гірше</div></div><div class="n">3 / 6  →</div></body></html>`;
+<div class="w"><div class="t">Спиляний дорсальний шар</div><div class="d"><i></i></div><div class="s">Пластина тоншає → <b>просвічує ложе</b><br>Покриття тримається гірше</div></div><div class="n">3 / 7  →</div></body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 fs.writeFileSync(S+'/_s3.html',html);await p.goto('file://'+S+'/_s3.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
 await p.screenshot({path:D+'/3.jpg',type:'jpeg',quality:94});await b.close();})();

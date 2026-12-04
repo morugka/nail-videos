@@ -69,7 +69,7 @@ const css=`*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 for(const [i,s] of slides.entries()){
  const body=s.full?`<img class="ph" src="file://${OUT}/${s.full}">`:s.photo?`<img class="ph" src="file://${OUT}/foto-plyama.jpg"><div class="ring"></div><div class="pg"></div><div class="wrap bot">${s.html}</div>`:`<div class="wrap">${s.html}</div>`;
- const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet"><style>${css}</style></head><body>${body}<div class="n">${i+1} / ${slides.length}${i<slides.length-1?'  →':''}</div></body></html>`;
+ const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet"><style>${css}</style></head><body>${body}<div class="n">${i+1} / 7${i<6?'  →':''}</div></body></html>`;
  fs.writeFileSync(S+'/_b2.html',html);await p.goto('file://'+S+'/_b2.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
  await p.screenshot({path:`${OUT}/${i+1}.jpg`,type:'jpeg',quality:94});}
 await b.close();})();

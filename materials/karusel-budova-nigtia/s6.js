@@ -14,7 +14,7 @@ img.bg{position:absolute;inset:0;width:100%;height:100%}
 .n{position:absolute;bottom:38px;left:0;right:0;text-align:center;font-family:Montserrat;font-size:24px;letter-spacing:.3em;color:${G}}
 </style></head><body><img class="bg" src="file://${D}/zdorovyi-foto.jpg"><img class="lg" src="file://${D}/logo-km.png">
 <div class="w"><div class="t">Знімати акуратно —<br>цьому навчу</div><div class="d"><i></i></div><div class="s">Курс <b>«Старт без страху»</b></div></div>
-<div class="gr"></div><div class="c"><div>📌 Збережи</div><div>✍️ Анкета — у шапці</div></div><div class="n">6 / 6</div></body></html>`;
+<div class="gr"></div><div class="c"><div>📌 Збережи</div><div>✍️ Анкета — у шапці</div></div><div class="n">7 / 7</div></body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 fs.writeFileSync(S+'/_s6.html',html);await p.goto('file://'+S+'/_s6.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
-await p.screenshot({path:D+'/6.jpg',type:'jpeg',quality:94});await b.close();})();
+await p.screenshot({path:D+'/7.jpg',type:'jpeg',quality:94});await b.close();})();

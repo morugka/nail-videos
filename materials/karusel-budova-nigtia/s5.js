@@ -20,7 +20,7 @@ img{position:absolute;inset:0;width:100%;height:100%}
 <div class="lb" style="left:928px;top:660px;line-height:1">Шар<br>нігтя</div>
 <div class="lb" style="left:805px;top:900px;line-height:1">Пошкоджена<br>поверхня</div>
 <div class="w"><div class="k">клієнткам</div><div class="t">Не здирай покриття</div><div class="d"><i></i></div><div class="s">Воно відірве верхній шар нігтя</div></div>
-<div class="n">5 / 6  →</div></body></html>`;
+<div class="n">6 / 7  →</div></body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 fs.writeFileSync(S+'/_s5.html',html);await p.goto('file://'+S+'/_s5.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
-await p.screenshot({path:D+'/5.jpg',type:'jpeg',quality:94});await b.close();})();
+await p.screenshot({path:D+'/6.jpg',type:'jpeg',quality:94});await b.close();})();
