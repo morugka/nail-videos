@@ -15,7 +15,7 @@ img{position:absolute;inset:0;width:100%;height:100%}
 .li{font-family:Montserrat;font-size:38px;line-height:1.5;text-align:center}
 .n{position:absolute;bottom:38px;left:0;right:0;text-align:center;font-family:Montserrat;font-size:24px;letter-spacing:.3em;color:${G}}
 </style></head><body><img src="file://${D}/freza-foto.jpg">
-<div class="w"><div class="k">майстрам</div><div class="t">Лиса фреза — небезпечна</div><div class="d"><i></i></div><div class="s">Не ріже → ковзає → гріє<br>Тиснеш сильніше → спилюєш ніготь</div></div>
+<div class="w"><div class="k">майстрам</div><div class="t">Лиса фреза — небезпечна</div><div class="d"><i></i></div><div class="s">Не спилює → ковзає → гріє та здирає<br>Тиснеш сильніше → спилюєш ніготь</div></div>
 <div class="lab" style="left:30px;color:#f3e3c4">Нова</div><div class="lab" style="left:865px;color:#ef8f98">Лиса</div>
 <div class="gr"></div><div class="b"><div class="bt">Час міняти, якщо:</div><div class="li">знімає довше, ніж раніше<br>клієнтка відчуває печіння<br>доводиться тиснути</div></div>
 <div class="n">5 / 7  →</div></body></html>`;
