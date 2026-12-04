@@ -10,7 +10,7 @@ const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Cor
 .d{display:flex;align-items:center;justify-content:center;gap:16px;width:300px;margin:30px auto}.d:before,.d:after{content:"";flex:1;height:2px;background:${G}}.d i{width:12px;height:12px;background:${G};transform:rotate(45deg)}
 .big{font-family:'Cormorant Garamond';font-weight:700;font-size:58px;color:#f4ecdf}
 .n{position:absolute;bottom:42px;left:0;right:0;text-align:center;font-size:24px;letter-spacing:.3em;color:${G}}
-</style></head><body><div class="pg"></div><div class="w"><div class="k">майстрам</div><div class="T">Червона пляма<br>після зняття?</div><div class="d"><i></i></div><div class="big">Розбираємо, як не допустити →</div></div><div class="n">1 / 8  →</div></body></html>`;
+</style></head><body><div class="pg"></div><div class="w"><div class="T">Червона пляма<br>після зняття?</div><div class="d"><i></i></div><div class="big">Розбираємо, як не допустити →</div></div><div class="n">1 / 8  →</div></body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 fs.writeFileSync(S+'/_o1.html',html);await p.goto('file://'+S+'/_o1.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
 await p.screenshot({path:OUT,omitBackground:true});await b.close();})();
