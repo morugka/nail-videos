@@ -40,9 +40,8 @@ function diagram(o={}){
 }
 const slides=[
  {photo:1,html:`<div class="k">пояснюю на схемах</div><div class="T">Звідки береться<br>червона пляма?</div><div class="d"><i></i></div><div class="big">гортай →</div>`},
- {html:`<div class="T2">Ніготь —<br>це 3 шари</div><div class="d"><i></i></div><div class="dia">${diagram({labels:[['dor','Дорсальний'],['int','Проміжний'],['ven','Вентральний'],['bed','Ложе']],spread:{dor:-25,ven:20,bed:30}})}</div>`},
- {html:`<div class="T2">Дорсальний шар —<br>захист нігтя</div><div class="d"><i></i></div><div class="dia">${diagram({coat:1,glow:1,labels:[['coat','Покриття','#e9c98a'],['dor','Дорсальний']],spread:{coat:-30,dor:30}})}</div><div class="big">З ним зчіплюється покриття</div>`},
- {html:`<div class="T2">Його спиляли —</div><div class="d"><i></i></div><div class="dia">${diagram({notch:1,spot:1,labels:[['dor','Дорсальний']]})}</div><div class="big">Ніготь тоншає.<br>Покриття тримається гірше</div>`},
+ {full:'budova-foto.jpg'},
+ {html:`<div class="T2">Дорсальний шар<br>спиляли —</div><div class="d"><i></i></div><div class="dia">${diagram({notch:1,spot:1,labels:[['dor','Дорсальний']]})}</div><div class="big">Ніготь тоншає.<br>Покриття тримається гірше</div>`},
  {html:`<div class="k">майстрам</div><div class="T2">Як не спиляти</div><div class="d"><i></i></div>
   <div class="rules"><div><span>01</span>Максимальні оберти</div><div><span>02</span>Не стій на одному місці</div><div><span>03</span>Фреза не лиса</div><div><span>04</span>Контроль тиску</div></div>`},
  {html:`<div class="k">клієнткам</div><div class="T2">Не здирай покриття</div><div class="d"><i></i></div><div class="dia">${diagram({coat:1,peel:1})}</div><div class="big">Воно відірветься<br>разом з шаром нігтя</div>`},
@@ -69,7 +68,7 @@ const css=`*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1
 .n{position:absolute;bottom:42px;left:0;right:0;text-align:center;font-size:24px;letter-spacing:.3em;color:${G}}`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 for(const [i,s] of slides.entries()){
- const body=s.photo?`<img class="ph" src="file://${OUT}/foto-plyama.jpg"><div class="ring"></div><div class="pg"></div><div class="wrap bot">${s.html}</div>`:`<div class="wrap">${s.html}</div>`;
+ const body=s.full?`<img class="ph" src="file://${OUT}/${s.full}">`:s.photo?`<img class="ph" src="file://${OUT}/foto-plyama.jpg"><div class="ring"></div><div class="pg"></div><div class="wrap bot">${s.html}</div>`:`<div class="wrap">${s.html}</div>`;
  const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet"><style>${css}</style></head><body>${body}<div class="n">${i+1} / ${slides.length}${i<slides.length-1?'  →':''}</div></body></html>`;
  fs.writeFileSync(S+'/_b2.html',html);await p.goto('file://'+S+'/_b2.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
  await p.screenshot({path:`${OUT}/${i+1}.jpg`,type:'jpeg',quality:94});}
