@@ -14,7 +14,7 @@ img{position:absolute;left:110px;top:330px;width:860px}
 .d{display:flex;align-items:center;justify-content:center;gap:18px;width:420px;margin:22px auto 20px}.d:before{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,${G})}.d:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,${G},transparent)}.d i{width:14px;height:14px;background:${G};transform:rotate(45deg)}
 .s{font-family:Montserrat;font-size:40px;line-height:1.3}
 </style></head><body><img src="file://${D}/pravylo-4-foto.png"><div class="fl"></div><div class="fr"></div><div class="tg"></div><div class="bg"></div>
-<div class="w"><div class="k">правило</div><div class="num">04</div><div class="t">Контроль тиску</div><div class="d"><i></i></div><div class="s">Легкий дотик — фреза працює сама</div></div><div style="position:absolute;bottom:38px;left:0;right:0;text-align:center;font-family:Montserrat;font-size:24px;letter-spacing:.3em;color:#e0bf82">7 / 8  →</div></body></html>`;
+<div class="w"><div class="k">правило</div><div class="num">04</div><div class="t">Контроль тиску</div><div class="d"><i></i></div><div class="s">Помірний тиск — без зайвого зусилля</div></div><div style="position:absolute;bottom:38px;left:0;right:0;text-align:center;font-family:Montserrat;font-size:24px;letter-spacing:.3em;color:#e0bf82">7 / 8  →</div></body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 const f=D+'/_r4.html';fs.writeFileSync(f,html);await p.goto('file://'+f,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
 await p.screenshot({path:D+'/7.jpg',type:'jpeg',quality:94});fs.unlinkSync(f);await b.close();})();
