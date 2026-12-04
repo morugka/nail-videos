@@ -14,7 +14,7 @@ img.bg{position:absolute;left:0;top:-90px;width:100%}
 .c div{font-family:Montserrat;font-size:34px;padding:20px 36px;border:2px solid rgba(224,191,130,.8);border-radius:60px;background:rgba(0,0,0,.4)}
 .n{position:absolute;bottom:38px;left:0;right:0;text-align:center;font-family:Montserrat;font-size:24px;letter-spacing:.3em;color:${G}}
 </style></head><body><img class="bg" src="file://${D}/zniattia-foto.png"><div class="tg"></div><img class="lg" src="file://${D}/logo-km.png">
-<div class="w"><div class="t">Знімати акуратно —<br>цьому навчу</div><div class="d"><i></i></div><div class="s">Курс <b>«Старт без страху»</b></div><div class="m">на фото — моє зняття</div></div>
+<div class="w"><div class="t">Знімати акуратно —<br>цьому навчу</div><div class="d"><i></i></div><div class="s">Курс <b>«Старт без страху»</b></div></div>
 <div class="gr"></div><div class="c"><div>📌 Збережи</div><div>✍️ Анкета — у шапці</div></div><div class="n">8 / 8</div></body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 fs.writeFileSync(S+'/_s6.html',html);await p.goto('file://'+S+'/_s6.html',{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);
