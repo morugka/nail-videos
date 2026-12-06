@@ -5,7 +5,7 @@ const T={
 'tekst-2-paraleli':['ОЗНАКА 01','ПАРАЛЕЛІ','Бокові лінії не звужуються<br>і не розширюються до краю'],
 'tekst-3-rebra':['ОЗНАКА 02','РЕБРА ЖОРСТКОСТІ','Подивись на ніготь з торця — арка рівна.<br>Саме вона береже від зламів'],
 'tekst-4-kut':['ОЗНАКА 03','КУТ 90°','Край рівний, кути чіткі —<br>охайно з будь-якого боку'],
-'tekst-5-final':['ХОЧЕШ ТАКИЙ','КВАДРАТ?','Пиши в директ — підберемо віконце']};
+'tekst-5-final':['ЗБЕРІГАЙ','І ПІДПИСУЙСЯ','Тут багато цікавого 🤍']};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 for(const [k,[a,c,s]] of Object.entries(T)){
 const html=`<html><head><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet"><style>
