@@ -7,7 +7,7 @@ const SL=JSON.parse(fs.readFileSync(D+'/geom.json'));
 const slides={
 1:{img:'foto-2.jpg',iw:4386,ih:5482,sc:1080/4386,ox:0,oy:230,svg:'',k:'архітектура нігтя',num:'',t:'Ідеальний<br>квадрат',s:'3 правила, які видно одразу',n:'1 / 4  →',top:620},
 2:{img:'foto-4.jpg',iw:3325,ih:5911,sc:.75,ox:-776,oy:-1535,k:'правило',num:'01',t:'Паралелі',s:'Бокові лінії — чітко паралельні',n:'2 / 4  →',top:470},
-3:{img:'foto-3.jpg',iw:3072,ih:4096,sc:1.8,ox:-2196,oy:-2260,k:'правило',num:'02',t:'Рівна арка',s:'Однакова за вигином і товщиною —<br>саме вона робить ніготь міцним',n:'3 / 4  →',top:500},
+3:{img:'foto-3.jpg',iw:3072,ih:4096,sc:1.8,ox:-2196,oy:-2260,k:'правило',num:'02',t:'Ребра жорсткості',s:'Рівні за вигином і товщиною —<br>саме вони роблять ніготь міцним',n:'3 / 4  →',top:500},
 4:{img:'foto-1.jpg',iw:1308,ih:2324,sc:1.6,ox:-636,oy:-872,k:'правило',num:'03',t:'Кут 90°',s:'Вільний край — під прямим кутом<br>до паралелей',n:'4 / 4',top:500}};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 for(const [i,v] of Object.entries(slides)){ if(only&&only!==i) continue;
