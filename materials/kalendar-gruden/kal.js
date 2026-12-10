@@ -1,10 +1,7 @@
 const { chromium } = require('playwright'); const fs=require('fs');
 const OUT=process.argv[2], S=process.argv[3];
 const W=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'];
-const raw=`07|0|14:00x,16:00,18:00
-08|1|10:00,15:00,17:00
-09|2|13:00,15:00,17:00
-10|3|10:00,14:00,16:00,18:00
+const raw=`11|4|15:00,17:00
 12|5|13:00,15:00
 14|0|10:00,12:00,14:00,16:00,18:00
 15|1|10:00,12:00,14:00,16:00,18:00
@@ -14,12 +11,12 @@ const raw=`07|0|14:00x,16:00,18:00
 19|5|13:00,15:00
 21|0|11:00x,13:00,15:00,17:00
 22|1|18:00x
-23|2|10:00,12:00,14:00,16:00,18:00
-24|3|10:00,12:00
+23|2|10:00,12:00,14:00,16:00x,18:00
+24|3|10:00x,12:00
 25|4|10:00,12:00,14:00,16:00x
 26|5|11:00,13:00,15:00
 28|0|13:00,15:00,17:00`.split('\n').map(l=>{const [d,w,t]=l.split('|');return {d,w:W[w],t:t==='off'?null:t.split(',')}});
-const pages=[raw.slice(0,9),raw.slice(9)];
+const pages=[raw.slice(0,8),raw.slice(8)];
 const css=`*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 0%,#1d1a16 0%,#0d0f13 55%);overflow:hidden;position:relative;color:#fffaf2;font-family:'Montserrat'}
 .logo{position:absolute;top:215px;left:50%;transform:translateX(-50%);width:170px}
 .head{position:absolute;top:400px;left:0;right:0;text-align:center}
