@@ -1,0 +1,1134 @@
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:24mm 22mm 24mm 22mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,sans-serif;color:#E6E1D8;font-size:13pt;line-height:1.55}
+p{margin:0 0 7pt}
+.pb{break-before:page}
+.k{font-size:9.5pt;letter-spacing:.3em;font-weight:600;color:#C9A96E;text-transform:uppercase}
+h2{font-family:"Cormorant Garamond",serif;font-size:27pt;font-weight:600;text-transform:uppercase;line-height:1.05;margin:4pt 0 4pt;letter-spacing:.03em;color:#F4EFE8;font-variant-numeric:lining-nums}
+.line{width:46pt;height:1pt;background:#C9A96E;margin:10pt 0 14pt}
+h3{font-size:11.5pt;font-weight:700;color:#C9A96E;text-transform:uppercase;letter-spacing:.06em;margin:14pt 0 5pt;break-after:avoid}
+h4{font-size:10.8pt;font-weight:700;color:#F4EFE8;margin:10pt 0 4pt;break-after:avoid}
+ul,ol{margin:0 0 8pt;padding-left:16pt}
+li{margin:0 0 3pt}
+ul li::marker{color:#C9A96E}
+ol li::marker{color:#C9A96E;font-weight:700}
+b{font-weight:700;color:#F4EFE8}
+.note{border-left:2pt solid #C9A96E;background:#33302d;padding:8pt 12pt;margin:10pt 0 12pt;break-inside:avoid}
+.note .t{font-weight:700;color:#C9A96E;font-size:9.6pt;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3pt}
+figure{margin:10pt 0 12pt;text-align:center;break-inside:avoid}
+figure img{max-width:100%;max-height:92mm;border-radius:4pt}
+figcaption{font-size:8.6pt;color:#9d968c;margin-top:4pt;font-style:italic}
+table{border-collapse:collapse;width:100%;margin:8pt 0 12pt;font-size:11.5pt;break-inside:avoid}
+th{background:#C9A96E;color:#1a1a1b;font-weight:700;text-align:left;padding:6pt 8pt}
+td{padding:4.5pt 8pt;border-bottom:.6pt solid #574d3c;vertical-align:top}
+.two{columns:2;column-gap:18pt}
+.two li{break-inside:avoid}
+/* day divider */
+.day{break-before:page;break-after:page;height:248mm;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:6mm}
+.day .k{font-size:10pt}
+.day h1{font-family:"Cormorant Garamond",serif;font-size:50pt;font-weight:600;text-transform:uppercase;line-height:.98;margin:10pt 0 0;color:#C9A96E;font-variant-numeric:lining-nums}
+.day .st{font-size:14pt;font-weight:600;margin-top:12pt;line-height:1.3}
+.day .ph{flex:1;width:100%;margin-top:16mm;overflow:hidden}
+.day .ph img{width:100%;height:100%;object-fit:cover}
+/* toc */
+.toc .d{font-weight:700;text-transform:uppercase;margin:12pt 0 4pt;font-size:10pt;color:#C9A96E;letter-spacing:.08em}
+.toc .r{display:flex;align-items:baseline;margin:0 0 4pt}
+.toc .r span.n{flex:1;border-bottom:1pt dotted #78684a;margin:0 6pt;transform:translateY(-3pt)}
+.toc .r b{font-weight:600}
+.lines div{border-bottom:.6pt solid #5f5440;height:24pt}
+.check li{list-style:none;position:relative}
+.check{padding-left:4pt}
+.check li{margin-bottom:0;font-size:11pt}
+.check li::before{content:"";display:inline-block;width:7pt;height:7pt;border:1pt solid #C9A96E;margin-right:7pt;transform:translateY(0pt)}
+
+@page{size:A4;margin:19mm 20mm 21mm 30mm}
+@page dayp{margin:0}
+body{font-weight:400;line-height:1.56;color:#DEDAD2}
+.sh{display:flex;align-items:flex-end;gap:12pt;margin:0 0 16pt;padding-bottom:12pt;border-bottom:.6pt solid #6f6147}
+.sn{font-family:"Cormorant Garamond",serif;font-size:58pt;line-height:.8;color:#C9A96E;font-weight:500;font-variant-numeric:lining-nums;min-width:30pt}
+.sn::before{content:"0"}
+.sr .k{margin-bottom:2pt}
+.sh h2{margin:0;font-size:25pt}
+h3{font-size:11pt;letter-spacing:.2em;font-weight:600;margin:14pt 0 6pt;display:flex;align-items:center;gap:8pt}
+h3::before{content:"";width:18pt;height:.6pt;background:#C9A96E;flex:none}
+.note{border:.6pt solid #806e4e;border-left:2pt solid #C9A96E;background:#2d2d2d;padding:10pt 14pt}
+figcaption{font-style:normal;text-transform:uppercase;letter-spacing:.16em;font-size:8pt;color:#a59a8c;margin-top:6pt}
+figure img{border-radius:2pt}
+th{font-size:8.8pt;letter-spacing:.1em;text-transform:uppercase}
+.day{page:dayp;break-before:page;break-after:page;height:297mm;width:210mm;position:relative;background:#1c1c1d;padding:0;display:block;overflow:hidden;text-align:left}
+.day .ph{position:absolute;left:0;right:0;top:0;height:221mm;margin:0;flex:none}
+.day .ph img{width:100%;height:100%;object-fit:cover}
+.day .ov{position:absolute;left:0;right:0;top:0;height:216mm;background:linear-gradient(180deg,#242425 0%,#262627 25%,#202021 65%,#1c1c1d 99%)}
+.day .dt{position:absolute;left:24mm;right:24mm;bottom:26mm}
+.day .dn{font-family:"Cormorant Garamond",serif;font-size:120pt;line-height:.8;color:#C9A96E;font-weight:400;font-variant-numeric:lining-nums;margin-bottom:10pt}
+.day .k{font-size:9pt}
+.day h1{font-size:46pt;margin:8pt 0 0;color:#F4EFE8;text-align:left}
+.day .line{margin:14pt 0 12pt}
+.day .st{font-size:12.5pt;font-weight:400;color:#cfc9bf;margin:0;text-align:left;line-height:1.5}
+/* toc */
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:18pt 22pt;margin-top:6pt}
+.tb .tn{font-family:"Cormorant Garamond",serif;font-size:46pt;line-height:.9;color:#C9A96E;font-variant-numeric:lining-nums}
+.tb .tt{font-size:10pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F4EFE8;margin:6pt 0 8pt;min-height:24pt}
+.tb .r{font-size:9.6pt;margin:0 0 3pt}
+.toc .r b{color:#C9A96E}
+
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5pt;margin:8pt 0 12pt}
+.flow span{border:.6pt solid #988259;border-radius:12pt;padding:3pt 9pt;font-size:8.6pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#F4EFE8;background:#312f2c}
+.flow i{font-style:normal;color:#C9A96E;font-size:9pt}
+.flow.v{flex-direction:column;gap:3pt}
+.flow.v span{min-width:62%;text-align:center}
+table.chk td{padding:3pt 8pt}
+table.tight{font-size:10.5pt}
+table.tight td{padding:3pt 7pt;line-height:1.4}
+table.chk td:last-child{width:22mm}
+table.chk td:last-child::after{content:"";display:inline-block;width:8pt;height:8pt;border:.8pt solid #C9A96E;margin-right:10pt}
+table.chk td:last-child::before{content:"";}
+.stop li::marker{content:"✕  ";color:#C9A96E}
+
+p{text-align:justify;text-indent:12.5mm;hyphens:auto;-webkit-hyphens:auto;orphans:3;widows:3}
+li{text-align:justify;hyphens:auto;-webkit-hyphens:auto;orphans:2;widows:2;break-inside:avoid}
+li:nth-child(2),li:nth-last-child(-n+2){break-before:avoid}
+.note p,.note,td,td p,figure p,figcaption,.day p,.toc p,.sh p,.tb,.flow{text-indent:0;text-align:left}
+.two li,.check li,ul.two li,ol.two li{text-align:left;hyphens:manual}
+.sh{break-after:avoid;page-break-after:avoid}
+.tw{break-inside:avoid;page-break-inside:avoid}
+h3,h4{break-after:avoid;page-break-after:avoid}
+.note{break-inside:avoid}
+ol.free li{break-before:auto!important}
+.row3 div{display:flex;gap:4mm;justify-content:center}
+.row3 img{height:58mm;width:auto;max-height:none;border-radius:8pt;object-fit:cover}
+.lamp{display:flex;align-items:center;gap:8mm;margin:4pt 0 10pt;break-inside:avoid}
+.lamp>div{flex:1}
+.lamp>div p{text-indent:0;text-align:left}
+.lamp img{width:36%;max-height:46mm;object-fit:contain}
+.prow div{display:flex;gap:6mm;justify-content:center;align-items:center}
+.prow img{height:30mm;width:auto;max-width:24%;object-fit:contain;border-radius:0}
+.prow.v3 img{height:30mm;max-width:31%}
+.prow.v3{margin:4pt 0}
+.prow.f4 img{height:34mm;max-width:24%}
+.prow.f2{margin:4pt 0}
+.cdot{display:inline-block;width:9pt;height:9pt;border-radius:50%;margin-right:6pt;vertical-align:-1pt}
+table.abr td.cn{white-space:nowrap}
+table.abr td:nth-child(2){width:24%}
+ul.la li{text-align:left}
+table.tight{table-layout:fixed;width:100%}
+table.tight th:nth-child(1),table.tight td:nth-child(1){width:24%}
+table.tight th:nth-child(2),table.tight td:nth-child(2){width:38%}
+table.tight th:nth-child(3),table.tight td:nth-child(3){width:38%}
+table.tight td{vertical-align:middle;hyphens:none;-webkit-hyphens:none;text-align:left;padding:5pt 8pt}
+table.tight th{padding:6pt 8pt;text-align:center;vertical-align:middle}
+table.tight td:nth-child(1){color:#E6E1D8}
+figure.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm 3.5mm;margin:6pt 0 2pt;break-inside:avoid}
+figure.dgrid div{display:flex;flex-direction:column;align-items:center}
+figure.dgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6pt;max-height:none;border:0.6pt solid #C9A96E}
+figure.dgrid span{font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase;color:#C9A96E;margin-top:3pt;text-align:center;line-height:1.25}
+p.dcap{text-indent:0;text-align:center;font-size:9pt;color:#9a958c;font-style:italic;margin-top:2pt}
+figure.dgrid.t3{grid-template-columns:repeat(3,1fr);gap:5mm 5mm;width:86%;margin:4pt auto 6pt}
+figure.dgrid.t3 img{aspect-ratio:1/1}
+figure.frow>div{display:flex;align-items:center;justify-content:center;gap:12mm}
+figure.frow .fb{display:flex;flex-direction:column;align-items:center}
+figure.frow .fb img{height:50mm;width:auto;max-height:none;border-radius:0}
+figure.frow .fb span{font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:#C9A96E;margin-top:4pt;text-align:center;width:30mm;line-height:1.3}
+figure.frow img.fw{height:58mm;width:auto;max-height:none;border-radius:8pt;border:0.6pt solid #C9A96E}
+table.fl th{text-align:center;vertical-align:middle}
+table.fl td{vertical-align:middle}
+table.fl td:nth-child(1){width:22%}
+table.fl td:nth-child(3){white-space:nowrap}
+figure.dgrid.t2{grid-template-columns:repeat(2,1fr);gap:4mm 10mm;width:88%;margin:6pt auto}
+figure.dgrid.t2 img{aspect-ratio:auto;height:40mm;width:auto;max-width:100%;object-fit:contain;border:0;border-radius:0}
+figure.ngrid{display:grid;grid-template-columns:repeat(5,1fr);gap:0 4mm;width:92%;margin:6pt auto;break-inside:avoid}
+figure.ngrid div{display:flex;flex-direction:column;align-items:center}
+figure.ngrid img{height:36mm;width:auto;max-height:none;border-radius:0}
+figure.ngrid span{font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase;color:#C9A96E;margin-top:4pt;text-align:center;line-height:1.3}
+figure.ngrid figcaption{grid-column:1/-1;margin-top:6pt}
+.lamp>div li{text-align:left}
+th{text-align:center!important;vertical-align:middle}
+figcaption{text-align:center!important;width:100%;display:block}
+figure{text-align:center}
+figure.dgrid,figure.ngrid,figure.frow{text-align:initial}
+ol.long{padding-left:21pt}
+@page notep{margin:0}
+.notep{page:notep;break-before:page;break-after:page;height:297mm;width:210mm;position:relative;background:#EFE9DF;overflow:hidden;padding:26mm 20mm 0 30mm;box-sizing:border-box}
+.notep .nk{font-family:Montserrat;font-size:7.5pt;letter-spacing:.3em;text-transform:uppercase;color:#A8875A;font-weight:600}
+.notep .nh{font-family:'Cormorant Garamond';font-size:30pt;color:#2A2622;letter-spacing:.06em;text-transform:uppercase;margin:2pt 0 0;line-height:1}
+.notep .nl{margin-top:8mm;border-top:.8pt solid #C9A96E}
+.notep .nl div{height:8.5mm;border-bottom:.6pt solid #BDB2A2}
+.notep.p2{padding-top:26mm}
+table.ck td{padding-top:2.5pt;padding-bottom:2.5pt}
+</style></head><body>
+
+<!-- ВІД АВТОРА -->
+<div class="sh"><div class="sr"><div class="k">Вітаю на курсі</div><h2>Від автора</h2></div></div>
+<p>Мене звати Катерина Моруга, я майстер манікюру з Дніпра. У професію я прийшла у 2021 році, а у 40 років стала інструктором.</p>
+<p>Я сама починала з нуля і пам’ятаю, як це — коли хочеться, але страшно. Тому навчаю спокійно, без критики і поспіху. Працюю на якість, а не на кількість — і того ж навчаю своїх учениць.</p>
+<h3>Як користуватися методичкою</h3>
+<p>Тут зібрана вся теорія курсу, розкладена по днях — так само, як ми проходитимемо її разом. Повертайтеся до неї щоразу, коли щось забулося або з’явилося питання в роботі. Не намагайтеся запам’ятати все з першого разу: головне на старті — безпека, акуратність і правильна техніка. Швидкість і впевненість прийдуть із практикою.</p>
+<p>Робіть нотатки прямо тут — наприкінці є сторінки для ваших записів.</p>
+<p style="margin-top:14pt;font-weight:600">З любов’ю до вашого старту,<br>Катерина 🤍</p>
+
+<!-- ЗМІСТ -->
+<div class="pb toc">
+<div class="sh"><div class="sr"><div class="k">Методичка</div><h2>Зміст</h2></div></div>
+<!--TOC-->
+</div>
+
+<!-- ================= ДЕНЬ 1 ================= -->
+<div class="day"><div class="ph" style="top:-14mm"><img src="ph/day-orange2.jpg"></div><div class="dt"><div class="dn">01</div><div class="k">Впевнений старт · День 1</div><h1>Основи<br>та комбі‑манікюр</h1><div class="line"></div><div class="st">Майстер, робоче місце, інструменти,<br>анатомія та техніка комбі‑манікюру</div></div></div>
+
+<div class="sh"><div class="sn">1</div><div class="sr"><div class="k">День 1</div><h2 id="s11">Зовнішній вигляд майстра</h2></div></div>
+<p>Ваш зовнішній вигляд — це перше, що бачить клієнт. Уже з першої зустрічі він робить висновки про вас як про людину і як про фахівця, а з кожним наступним візитом це враження тільки закріплюється.</p>
+<p>Щоб вас сприймали як акуратного й кваліфікованого майстра, дбайте про безпеку: використовуйте одноразові інструменти й витратні матеріали, тримайте робоче місце в чистоті, стерилізуйте інструменти. І найголовніше — завжди майте чистий та охайний вигляд.</p>
+<h3>Основні стандарти зовнішнього вигляду</h3>
+<figure style="float:right;width:30%;margin:0 0 6pt 14pt"><img src="png/uniform.png" style="max-height:66mm"></figure>
+<ol>
+<li><b>Робочий одяг або професійний фартух.</b> Краще з натуральних тканин, які трохи тягнуться, — так зручніше працювати. Резинка на талії не повинна тиснути. Якщо ви працюєте в медичному костюмі чи схожому одязі, пам’ятайте: майстер манікюру — не медпрацівник, і кабінет не має нагадувати лікарню.<br>
+Робота — не місце для глибокого декольте. Перевірте, щоб одяг не відкривав груди під час нахилу (особливо важливо для майстрів педикюру). Не підходять речі складного крою й фактури, спідниці та сукні вище коліна. Руки мають бути прикриті: допустимий рукав — до ліктя, топи й майки навіть у спеку не підходять.</li>
+<li><b>Змінне взуття та бавовняні шкарпетки.</b> Крокси — чудовий варіант.</li>
+<li><b>Одноразова шапочка.</b> Обов’язкова під час активного опилу.</li>
+<li><b>Зібране волосся.</b> Зручна зачіска без пасом, що вибиваються. Волосся — чисте й доглянуте.</li>
+<li><b>Захисні рукавички</b> — оглядові або хірургічні: нітрилові (найпопулярніші), вінілові тощо. Головне — вашого розміру. Регулярно міняйте їх.</li>
+<li><b>Маска або респіратор</b> — захищають дихальні шляхи від пилу під час опилу та роботи апаратом.</li>
+<li><b>Захисні окуляри</b> — потрібні для роботи з апаратом. Очі дуже вразливі до дрібних часточок пилу.</li>
+</ol>
+<div style="clear:both"></div>
+
+<h3>Руки майстра</h3>
+<p>Руки — ваша візитівка: клієнтка дивиться на них увесь сеанс. Нігті майстра — охайні, короткої або середньої довжини, з доглянутою кутикулою й акуратним покриттям. Задовгі нігті заважають працювати з дрібними деталями й можуть травмувати клієнтку. Шкіра рук — без подразнень і ранок: регулярно користуйтеся кремом, бо часта дезінфекція й рукавички її сушать.</p>
+<h3>Запахи</h3>
+<p>Відмовтеся від різких парфумів, запаху сигарет і їжі. Клієнтка проводить поруч із вами півтори-дві години, а в закритому кабінеті будь-який запах посилюється. Провітрювання й чистий робочий одяг — теж частина сервісу.</p>
+<h3>Поведінка</h3>
+<p>Вітайтеся першою, посміхайтеся, запропонуйте воду чи чай. Не обговорюйте інших клієнтів і не скаржтеся на втому. Телефон під час роботи — на беззвучному режимі: руки в рукавичках не мають торкатися гаджетів.</p>
+<div class="note" style="margin-top:8mm"><div class="t">Головне</div>Зовнішній вигляд майстра — це перше, що бачить клієнтка, ще до результату роботи. Охайність, засоби захисту й доброзичливість формують довіру й бажання повернутися.</div>
+<div class="sh pb"><div class="sn">2</div><div class="sr"><div class="k">День 1</div><h2 id="s12">Робоче місце майстра</h2></div></div>
+<p>Робоче місце має бути чистим і готовим до прийому клієнта ще до того, як він зайде.</p>
+<ul>
+<li><b>Стіл.</b> Стійкий, не на коліщатах. Дуже зручно, коли збоку є шухляди. Орієнтовні розміри: довжина 100–120 см, ширина 55–65 см, висота — під ваш зріст, приблизно 75–80 см.</li>
+<li><b>Світло.</b> Природне (вікно) + верхнє (люстра або світильник) + настільна лампа. Якщо це звичайні лампи з круглими плафонами, в ідеалі їх має бути дві, з лампочками, що перемикають режими.</li>
+<li><b>Стілець майстра.</b> На коліщатах, з регулюванням висоти, без тканинної оббивки, щоб його легко було мити. Сидіть рівно, не закидайте ногу на ногу й не підтискайте ноги: це провокує застій крові та варикоз.</li>
+</ul>
+<h3>Ергономіка: як не втомлюватися</h3>
+<p>Майстер проводить за столом по 6–8 годин на день, тому зручність — це не дрібниця, а здоров’я спини, шиї та очей. Висоту стільця підберіть так, щоб лікті вільно лежали на столі, а плечі були розслаблені. Клієнтку посадіть навпроти, її руку покладіть на підлокітник або валик: так рука не втомлюється і не смикається під час роботи.</p>
+<p>Техніку розставте так, щоб не тягнутися: фрезер і пилосос — з боку вашої робочої руки, лампу для сушіння — так, щоб клієнтці було зручно класти в неї руку, не встаючи.</p>
+<h3>Три зони на столі</h3>
+<ul>
+<li><b>Чиста зона</b> — стерильні інструменти в закритих крафт-пакетах, одноразові матеріали.</li>
+<li><b>Робоча зона</b> — те, чим ви працюєте зараз, на одноразовій серветці.</li>
+<li><b>Брудна зона</b> — контейнер із дезрозчином для використаного інструменту та відро з кришкою для сміття. Інструмент після клієнта одразу йде в контейнер, а не лежить на столі.</li>
+</ul>
+<figure class="row3"><div><img src="png/workplace1.jpg"><img src="png/workplace2.jpg"><img src="png/workplace3.jpg"></div><figcaption>Приклади організації робочого місця</figcaption></figure>
+
+<h3>Освітлення і чистота</h3>
+<p>Світло має падати рівно, без тіней від руки: основне — настільна лампа, додаткове — загальне верхнє освітлення. Обирайте нейтральне або холодне світло — воно не спотворює колір покриття. Після кожної клієнтки протріть стіл, лампу, підлокітник і техніку дезінфекційним засобом і замініть одноразову серветку.</p>
+<h3>Що завжди має бути під рукою</h3>
+<ul>
+<li>антисептик для рук майстра і шкіри клієнтки;</li>
+<li>одноразові та безворсові серветки;</li>
+<li>аптечка: хлоргексидин, кровоспинний засіб, пластирі;</li>
+<li>запасні рукавички й маски.</li>
+</ul>
+<div class="note" style="margin-top:8mm"><div class="t">Головне</div>Добре організоване робоче місце економить час, береже вашу спину й руки і показує клієнтці, що ви дбаєте про її безпеку.</div>
+<div class="sh pb"><div class="sn">3</div><div class="sr"><div class="k">День 1</div><h2 id="s13">Техніка для роботи</h2></div></div>
+<p>Що потрібно майстру манікюру:</p>
+<ul><li>настільна лампа;</li><li>UV/LED-лампа для полімеризації матеріалів;</li><li>манікюрний пилосос (настільний або вбудований);</li><li>сертифікований сухожар;</li><li>апарат для манікюру (фрезер).</li></ul>
+<h3>Настільна лампа</h3>
+<p>Гарне світло — половина якісної роботи: ви чітко бачите кутикулу, бічні валики і рівність покриття, а очі втомлюються менше. Серед майстрів найпопулярніші два види ламп.</p>
+<div class="lamp"><div><p><b>TERTIAL (IKEA).</b> Лампа з плафоном на шарнірному кронштейні, кріпиться до стола струбциною. Її легко повернути й опустити саме туди, де ви працюєте. Найзручніше ставити дві такі лампи — з обох боків стола. Обирайте лампочку з холодним білим світлом 6500 K: при такому світлі видно всі нерівності, а роботи краще виглядають на фото.</p></div><img src="png/lamp-tertial.png"></div>
+<div class="lamp"><div><p><b>Безтіньова лампа.</b> Широка світлодіодна панель дає рівне світло без тіней від рук та інструментів — це особливо зручно під час опилу форми й нанесення кольору. Обирайте лампу потужністю від 24 Вт, бажано з регулюванням яскравості та кольорової температури.</p></div><img src="png/lamp-led.png"></div>
+<h3>UV/LED-лампа</h3>
+<p>Обирайте оригінальні лампи. Ні в якому разі не купуйте китайські копії чи лампи з рук! Саме лампа відповідає за полімеризацію матеріалу, а отже — за те, як довго носитиметься покриття, чи не зашкодить воно здоров’ю клієнта, і за швидкість та безпеку вашої роботи. Неякісна лампа зведе нанівець усі зусилля зробити якісний манікюр.</p>
+<p>Обирайте лампу з дзеркальним дном: воно відбиває світло, тому матеріал рівномірно полімеризується з усіх боків — зокрема на бічних стінках і торці нігтя.</p>
+<figure class="prow"><div><img src="png/uv-1.png"><img src="png/uv-sbs.png"><img src="png/uv-sunone.png"><img src="png/uv-sunuv.png"></div></figure>
+<h3>Манікюрний пилосос</h3>
+<p>Під час опилу й роботи апаратом у повітря піднімається дрібний пил від нігтів і матеріалів. Без витяжки він осідає на столі, одязі, шкірі — і потрапляє в легені вам і клієнтці. Тому пилосос — не додаткова опція, а обов’язкове обладнання майстра.</p>
+<p>Пилососи бувають настільні та вбудовані у стіл, з мішками або з фільтрами. Обирайте залежно від того, як інтенсивно ви працюєте.</p>
+<figure class="prow v3"><div><img src="png/vac.png"><img src="png/vac2.png"><img src="png/vac3.png"></div></figure>
+<figure class="prow v3"><div><img src="png/vac4.png"><img src="png/vac5.png"><img src="png/vac6.png"></div></figure>
+<h3>Сухожар</h3>
+<p>Для стерилізації інструментів потрібна сертифікована сухожарова шафа. В Україні серед сертифікованих виробників — Microstop, Мізма та Ulka.</p>
+<p>Сухожар стерилізує інструменти сухим гарячим повітрям. Режим (температуру і час) обирайте за інструкцією виробника. Інструменти кладуть сухими, у крафт-пакетах, і не перевантажують камеру — так гаряче повітря рівномірно прогріває кожен пакет.</p>
+<figure class="prow v3"><div><img src="png/ster1.png"><img src="png/ster2.png"><img src="png/ster3.png"></div></figure>
+<div class="lamp"><div><p><b>Так званий «гробик»</b> використовувати не рекомендується: він не тримає задану температуру, внаслідок чого порушується процес стерилізації, і інструменти можуть залишитися нестерильними.</p></div><img src="png/ster-bad.png" style="width:34%"></div>
+<h3>Фрезер</h3>
+<p>Апарат теж краще одразу брати професійний і якісний: від нього напряму залежать вигляд і якість вашої роботи. Найпопулярніші базові моделі — Saeyang Marathon Champion та Saeshin Strong, серед новіших брендів — Bucos Krypton.</p>
+<p>На що звернути увагу при виборі:</p>
+<ul>
+<li><b>Оберти</b> — до 30–35 тис. обертів на хвилину з плавним регулюванням: на малих швидкостях працюють зі шкірою, на вищих — знімають покриття.</li>
+<li><b>Реверс</b> — зміна напрямку обертання, щоб зручно обробляти обидві сторони нігтя на обох руках.</li>
+<li><b>Ручка</b> — легка, без вібрації та биття фрези. Саме ручка найбільше впливає на комфорт і точність роботи.</li>
+<li><b>Оригінальність</b> — купуйте в офіційних представників: на популярні моделі багато підробок.</li>
+</ul>
+<figure class="prow f4"><div><img src="png/frez1.png"><img src="png/frez2.png"><img src="png/frez3.png"><img src="png/frez4.png"></div></figure>
+<p><b>Щоб апарат служив довго:</b> не вмикайте ручку без вставленої фрези, не залишайте фрезу в ручці після роботи, регулярно очищайте ручку від пилу та не тримайте її довго на максимальних обертах — ручка перегрівається і швидше зношується.</p>
+<div class="note" style="margin-top:16mm"><div class="t">Головне</div>Техніка — це інвестиція у вашу роботу і безпеку клієнток. Краще почати з меншого набору, але якісного та сертифікованого, ніж купити все одразу дешево і потім переплачувати за заміну.</div>
+
+<div class="sh pb"><div class="sn">4</div><div class="sr"><div class="k">День 1</div><h2 id="s14">Інструменти</h2></div></div>
+<p>Увесь інструмент майстра можна умовно поділити на дві групи:</p>
+<ol>
+<li><b>Ручний:</b> ріжучий (ножиці, накожниці, кусачки, щипці, твізери) і пушери.</li>
+<li><b>Ротаційний (фрези):</b> для зняття штучного покриття (твердосплавні, керамічні) і для манікюру (алмазні, силікон-карбідні, корундові).</li>
+</ol>
+<figure class="prow"><div style="gap:14mm"><img src="png/tool-scis.png" style="height:44mm"><img src="png/tool-nak.png" style="height:44mm"><img src="png/tool-kus.png" style="height:44mm"></div></figure>
+<h3>Ріжучий інструмент</h3>
+<p>Накожниці — для роботи зі шкірою, кусачки — щоб зрізати зайву довжину нігтів, ножиці — для зрізу кутикули. Підбирайте інструмент під розмір своєї долоні, довжину пальців і техніку роботи.</p>
+<h4>Як обрати ножиці</h4>
+<ul>
+<li>Обидва леза мають гострі, не збиті кінчики й сходяться рівно.</li>
+<li>Леза однакові за довжиною.</li>
+<li>Гостроту перевіряйте на ворсистій серветці: кінчики мають виходити легко, не чіпляючи ворс.</li>
+<li>Заточка — ручна або лазерна.</li>
+<li>Обирайте леза вигнутої форми.</li>
+<li>Ножиці мають ковзати по кутикулі і зрізати її, а не рвати.</li>
+</ul>
+<h3>Пушер</h3>
+<div class="lamp"><div><p>Металевий інструмент, яким дбайливо відсувають і піднімають кутикулу та очищають ніготь від птеригію в бічних пазухах і під кутикулою. Буває односторонній і двосторонній — з двома робочими сторонами різної форми, що дуже зручно: лопаткою відсувають кутикулу, а загостреним кінцем очищають бічні пазухи. На ручці є насічки, щоб пушер не ковзав у руці.</p><p>Працюйте пушером без сильного тиску, щоб не пошкодити матрикс під проксимальним валиком.</p></div><img src="png/pusher.png" style="width:38%"></div>
+
+<h3>Алмазні фрези для манікюру</h3>
+<p>Алмазні фрези бувають з різною насічкою (абразивом), яку позначають кольоровим кільцем на фрезі.</p>
+<h3>Шкала абразивності за кольором</h3>
+<div class="tw"><table class="abr"><tr><th>Колір</th><th>Абразив</th><th>Для чого</th></tr>
+<tr><td class="cn"><span class="cdot" style="background:#E8C33A"></span><b>Жовта</b></td><td>Екстрадрібний, найм’якший</td><td>Фінішне шліфування, тонкий натуральний ніготь, чутлива або вікова шкіра. Для зняття покриття майже не підходить.</td></tr>
+<tr><td class="cn"><span class="cdot" style="background:#D23B3B"></span><b>Червона</b></td><td>Дрібний, м’який</td><td>Делікатна робота з кутикулою, синусами та птеригієм; добрий старт для початківців при знятті гель-лаку.</td></tr>
+<tr><td class="cn"><span class="cdot" style="background:#3567C9"></span><b>Синя</b></td><td>Середній</td><td>Універсальний варіант: щільна шкіра, щоденне зняття гель-лаку та частина задач із моделювальним матеріалом.</td></tr>
+<tr><td class="cn"><span class="cdot" style="background:#3E9A55"></span><b>Зелена</b></td><td>Великий, жорсткий</td><td>Жорсткий гель, акрил, корекція штучних нігтів, грубі ділянки шкіри в педикюрі.</td></tr>
+<tr><td class="cn"><span class="cdot" style="background:#1a1a1a;box-shadow:0 0 0 1pt #8a7a5c"></span><b>Чорна / фіолетова</b></td><td>Надвеликий, найжорсткіший</td><td>Товсті шари акрилу й гелю, виражені ороговілості та подологічні задачі. Не для натурального нігтя.</td></tr>
+</table></div>
+<div class="note"><div class="t">На курсі</div>Ми працюємо лише фрезами з <b>червоною</b> та <b>синьою</b> насічкою. Червоною — здебільшого: для помірно сухої, нормальної та вологої шкіри. Синьою — для щільної, сухої шкіри та кератозу.</div>
+<div class="lamp" style="align-items:center"><div>
+<p>Основні форми алмазних фрез (на фото зліва направо):</p>
+<ul>
+<li><b>Циліндр</b> (звичайний і з заокругленим кінцем) — моделювання арки нігтя та вирівнювання поверхні;</li>
+<li><b>Полум’я</b> — шліфування бічних валиків, видалення мозолів та ороговілої шкіри;</li>
+<li><b>Куля</b> — розкриття бічних валиків, обробка кутикули; у педикюрі — видалення стрижневих мозолів.</li>
+</ul>
+<p>За типом напилення алмазні фрези бувають спечені (монолітні) та гальванічні. Спечені — цілісний інструмент із покриттям, запеченим за високої температури. У гальванічних абразив тримається на клейовому шарі, тому вони менш надійні й дешевші.</p>
+</div><img src="png/burs3.png" style="width:30%;max-height:70mm"></div>
+
+<h3>Фрези для зняття покриття</h3>
+<p>Для зняття гель-лаку, бази й гелю використовують <b>твердосплавні</b> (металеві) та <b>керамічні</b> (білі) фрези. На відміну від алмазних, вони не шліфують, а зрізають матеріал ріжучими гранями — «ножами» насічки. Жорсткість насічки, як і в алмазних фрез, позначають кольоровим кільцем: що глибша насічка і більші «ножі», то швидше фреза знімає матеріал і то обережніше з нею треба працювати.</p>
+<figure class="prow"><div><img src="png/burs-remove.png" style="width:68%;height:auto;max-width:68%;max-height:none"></div><figcaption>Твердосплавні (металеві) та керамічні (білі) фрези з різною насічкою</figcaption></figure>
+
+<div class="tw"><table class="abr"><tr><th>Колір</th><th>Насічка</th><th>Для чого</th></tr>
+<tr><td class="cn"><span class="cdot" style="background:#D23B3B"></span><b>Червона</b></td><td>Дрібна, м’яка</td><td>Делікатне зняття гель-лаку, тонкий шар покриття, робота біля кутикули.</td></tr>
+<tr><td class="cn"><span class="cdot" style="background:#3567C9"></span><b>Синя</b></td><td>Середня</td><td>Універсальна: гель-лак, база, тонкий шар гелю.</td></tr>
+<tr><td class="cn"><span class="cdot" style="background:#7B3FC4"></span><b>Фіолетова</b></td><td>Середньо-жорстка</td><td>Зняття гелю та щільної бази.</td></tr>
+<tr><td class="cn"><span class="cdot" style="background:#3E9A55"></span><b>Зелена</b></td><td>Велика, жорстка</td><td>Гель, полігель, товсті шари матеріалу, корекція нарощених нігтів.</td></tr>
+<tr><td class="cn"><span class="cdot" style="background:#1a1a1a;box-shadow:0 0 0 1pt #8a7a5c"></span><b>Чорна</b></td><td>Надвелика, найжорсткіша</td><td>Швидке зняття товстого гелю та акрилу. Для роботи біля натурального нігтя не використовують.</td></tr>
+</table></div>
+<ul>
+<li><b>Твердосплавні</b> — міцні, довго служать, мають пряму, косу або хрестоподібну насічку. Бувають звичайні та реверсивні (для лівшів).</li>
+<li><b>Керамічні</b> — легші й крихкіші: їх не можна кидати й ударяти, бо кераміка може тріснути.</li>
+</ul>
+<p>Як саме знімати покриття і які фрези ми обираємо на курсі — у розділі «Зняття покриття фрезером» (День 2).</p>
+
+
+
+<h3>Одноразові фрези</h3>
+<p>Твердосплавні, керамічні й алмазні фрези — багаторазові: після кожного клієнта вони проходять дезінфекцію та стерилізацію. Одноразова фреза — це, наприклад, піщаний або силікон-карбідний шліфувальний ковпачок для легкої поверхневої обробки шкіри. Його надягають на гумову або металеву основу, а після клієнта викидають.</p>
+<p>Ковпачки бувають різного розміру, форми та абразивності: маленькі циліндри зручні в манікюрі, великі закруглені ковпачки — у педикюрі.</p>
+<figure class="prow"><div style="gap:12mm"><img src="png/caps-sand.png" style="height:36mm;max-width:45%"><img src="png/caps-pedi.png" style="height:36mm;max-width:45%"></div></figure>
+<h3>Шліфувальники й полірувальники</h3>
+<p>Використовуються на завершальному етапі. Це м’які насадки без насічок із корунду, силікон-карбіду, замші чи фетру. Шліфувальник доводить ніготь до ідеалу після грубішої обробки, полірувальник прибирає шорсткість і задирки та дає нігтям гарний блиск. За формою бувають конус, циліндр, полум’я.</p>
+<p>Колір насадки позначає її жорсткість, але єдиної шкали немає — у кожного виробника вона своя, тому перевіряйте таблицю на упаковці.</p>
+<figure class="prow"><div style="gap:10mm"><img src="png/polish1.png" style="height:28mm;max-width:46%"><img src="png/polish2.png" style="height:28mm;max-width:46%"></div></figure>
+<h3>Як доглядати за фрезами</h3>
+<ul class="la">
+<li>Акуратно вставляйте й виймайте насадки з урахуванням типу затискача вашого апарата: ручного, напівавтоматичного чи автоматичного.</li>
+<li>Після роботи щіточкою очистіть фрезу від пилу й залишків матеріалу — забита насічка гірше працює і сильніше гріє.</li>
+<li>Після кожного клієнта багаторазові фрези проходять дезінфекцію, ПСО та стерилізацію, одноразові — замінюються новими.</li>
+<li>Дезінфекційний розчин обирайте сумісний з металом і керамікою та тримайте фрези в ньому стільки, скільки вказано в інструкції, — інакше може з’явитися корозія.</li>
+<li>Перед стерилізацією фрези мають бути повністю сухими. Зберігайте їх у крафт-пакетах.</li>
+<li>Замінюйте фрезу, якщо вона затупилася, б’є під час обертання або має погнутий хвостовик.</li>
+</ul>
+<div class="note" style="margin-top:4mm"><div class="t">Головне</div>Якісний інструмент — це половина результату. Тримайте його гострим, чистим і стерильним, підбирайте під конкретну задачу — і він прослужить довго, а клієнтки будуть у безпеці.</div>
+
+<div class="sh pb"><div class="sn">5</div><div class="sr"><div class="k">День 1</div><h2 id="s15">Будова шкіри</h2></div></div>
+<p>Розуміння анатомії шкіри — фундамент професіоналізму. Ми працюємо не просто з нігтьовою пластиною, а з живим органом. Шкіра захищає організм, і наше завдання — зберегти цей бар’єр цілим.</p>
+<p>Шкіра складається з трьох шарів: <b>епідермісу</b>, <b>дерми</b> (власне шкіри) та <b>гіподерми</b> (підшкірної жирової клітковини). Для майстра манікюру найважливіший — епідерміс.</p>
+<h3>1. Епідерміс — наш головний «захисник»</h3>
+<p>Верхній шар шкіри, який постійно оновлюється. Має п’ять шарів:</p>
+<ul>
+<li><b>Базальний</b> — найглибший. Тут народжуються нові клітини, а також є меланоцити (колір шкіри й захист від УФ) та клітини Меркеля (дотикові рецептори). Його пошкодження — це травма, яка довго гоїться й може залишити шрам.</li>
+<li><b>Шипуватий</b> — клітини з’єднані між собою «місточками», що робить епідерміс міцним.</li>
+<li><b>Зернистий</b> — клітини накопичують кератин і готуються стати захисними лусочками. Тут формується водонепроникний бар’єр.</li>
+<li><b>Блискучий</b> — є лише на «товстій» шкірі долонь і стоп, додатково захищає від тертя.</li>
+<li><b>Роговий</b> — те, що ми бачимо і з чим працюємо: щільні ряди мертвих клітин, заповнених кератином.</li>
+</ul>
+<div class="note"><div class="t">Майстру на замітку</div>Кутикула та птеригій — похідні рогового шару. Наша мета — делікатно прибрати зайве, не пошкодивши живі тканини під ним.</div>
+<figure><img src="png/skin.png" style="width:100%;max-height:none;border-radius:0"></figure>
+<h3>2. Дерма</h3>
+<p>Лежить під епідермісом, пронизана капілярами та нервовими закінченнями. Тут розташовані матрикс і корінь нігтя, потові й сальні залози.</p>
+<div class="note"><div class="t">Важливо</div>Якщо під час манікюру з’явилася кров — ви пройшли весь епідерміс і пошкодили дерму. Це відкритий шлях для інфекції.</div>
+<h3>3. Гіподерма</h3>
+<p>Найглибший шар — підшкірна жирова клітковина. Вона амортизує удари, зберігає тепло й запаси енергії. Майстер манікюру з гіподермою не працює, але важливо розуміти: що глибше пошкодження, то довше і складніше воно загоюється.</p>
+
+<h3>Чому ці знання потрібні майстру</h3>
+<ol>
+<li><b>Безпека клієнта.</b> Розуміючи, де закінчується роговий шар і починається жива тканина, ви не перепиляєте нігтьове ложе чи бічні валики.</li>
+<li><b>Робота з кутикулою.</b> Розрізняйте епоніхій (живу тканину) і кутикулу (ороговілу). Зрізаємо лише те, що вже не має чутливості й кровопостачання.</li>
+<li><b>Хімічні опіки.</b> Агресивні праймери й кислотні ремувери не мають довго контактувати зі шкірою — вони руйнують її захисний ліпідний бар’єр.</li>
+<li><b>Педикюр.</b> Надмірне вичищення натоптишів і тріщин провокує ще швидше ороговіння (гіперкератоз).</li>
+</ol>
+<p>Здорова шкіра навколо нігтя — запорука того, що манікюр довго носитиметься, а клієнт повернеться до вас із вдячністю.</p>
+<h4>Короткий словник</h4>
+<ul>
+<li><b>Кератиноцити</b> — основні клітини епідермісу, які проходять усі шари й ороговівають.</li>
+<li><b>Кератин</b> — білок, що робить нігті й шкіру міцними.</li>
+<li><b>Меланоцити</b> — клітини, що виробляють пігмент меланін і захищають від УФ.</li>
+<li><b>Клітини Меркеля</b> — чутливі клітини, з’єднані з нервовими закінченнями, відповідають за дотик.</li>
+<li><b>Гіперкератоз</b> — надмірне потовщення рогового шару: сухі, грубі ділянки шкіри.</li>
+<li><b>Десквамація</b> — природне відлущування мертвих клітин.</li>
+</ul>
+<div class="note" style="margin-top:10mm"><div class="t">Головне</div>Шкіра — живий захисний бар’єр. Наше завдання — прибрати лише ороговілі тканини й не зачепити живі шари. Тоді манікюр буде акуратним, безпечним і довго триматиметься.</div>
+
+
+<div class="sh pb"><div class="sn">6</div><div class="sr"><div class="k">День 1</div><h2 id="s16">Анатомія нігтя</h2></div></div>
+<p>Нігті — придатки шкіри: щільні пластинки, що покривають кінчики пальців. У кожної людини вони свої: округлі чи майже квадратні, міцні чи ламкі. Це залежить від багатьох чинників, зокрема від генетики.</p>
+<p>Перш ніж переходити до манікюру, майстер має розуміти будову нігтьового апарату. Це потрібно для безпечної роботи, правильного вибору інструментів і матеріалів, а також щоб знати, які ділянки можна обробляти, а які потребують особливої обережності. Нігтьовий апарат складається з кількох структур, які взаємодіють між собою і виконують захисну та формоутворювальну функції.</p>
+<figure><img src="png/nail.png" style="width:100%;max-height:none;border-radius:0"></figure>
+<h3>Як росте ніготь</h3>
+<p>Нігті на руках відростають у середньому приблизно на 3 мм на місяць, а повністю пластина оновлюється за 4–6 місяців. Швидкість залежить від віку, пори року, здоров’я і навіть від пальця: на середньому пальці ніготь зазвичай росте швидше, ніж на мізинці.</p>
+<p>Саме тому корекцію покриття роблять раз на 3–4 тижні: за цей час відросла частина змінює баланс нігтя, апекс зміщується до вільного краю, і навантаження на пластину зростає. Поясніть це клієнтці — так вона розумітиме, чому не варто переношувати покриття.</p>
+<p>Форму майбутньої пластини задає матрикс: якщо він пошкоджений, ніготь може рости з борознами чи деформацією місяцями. Тому в зоні проксимального валика працюємо особливо обережно.</p>
+<h3>Основні анатомічні структури</h3>
+<div class="tw"><table class="tight"><tr><th>Структура</th><th>Що це таке</th><th>Особливості</th></tr>
+<tr><td><b>Нігтьова пластина</b></td><td>Видима тверда частина нігтя, утворена шарами кератину.</td><td>Захищає нігтьове ложе, росте в напрямку вільного краю.</td></tr>
+<tr><td><b>Корінь нігтя</b></td><td>Задня частина пластини під проксимальним (заднім) валиком.</td><td>Недоступний для звичайної обробки.</td></tr>
+<tr><td><b>Матрикс</b></td><td>Зона утворення нігтьової пластини: тут клітини-оніхобласти поступово перетворюються на рогові пластинки.</td><td>Відповідає за ріст і формування нігтя.</td></tr>
+<tr><td><b>Лунула</b></td><td>Світліша ділянка у формі півмісяця біля основи нігтя.</td><td>Видима частина матриксу, але є не в усіх людей.</td></tr>
+<tr><td><b>Нігтьове ложе</b></td><td>Живі тканини під нігтьовою пластиною.</td><td>Підтримує і живить пластину. Пластина тримається на ложі завдяки «якірним» волокнам: від їхнього натягу залежить, чи буде ніготь арочним, чи пласким.</td></tr>
+<tr><td><b>Проксимальний валик</b></td><td>Шкірна складка біля основи нігтя, з боку кутикули.</td><td>Захищає зону росту нігтя.</td></tr>
+<tr><td><b>Латеральні (бічні) валики</b></td><td>Шкірні складки вздовж бічних сторін пластини.</td><td>Захищають бокові ділянки нігтя.</td></tr>
+<tr><td><b>Дистальний валик</b></td><td>Шкіра з боку вільного краю, на кінчику пальця.</td><td>Обмежує нігтьове ложе спереду.</td></tr>
+<tr><td><b>Кутикула</b></td><td>Тонкий шар ороговілих клітин, що прилягає до нігтьової пластини.</td><td>Утворює захисний бар’єр біля основи нігтя.</td></tr>
+<tr><td><b>Гіпоніхій</b></td><td>Жива шкіра під вільним краєм («м’ясо під нігтем»).</td><td>Захищає простір між пластиною і ложем від бактерій.</td></tr>
+<tr><td><b>Вільний край</b></td><td>Частина пластини, що виступає за межі нігтьового ложа.</td><td>Підлягає формуванню та опилу.</td></tr>
+</table></div>
+<p>Там, де валики прилягають до пластини, утворюються пазухи та синуси — саме ці зони ми обробляємо під час манікюру.</p>
+<h3>Схема будови нігтя</h3>
+<div class="flow"><span>Проксимальний валик</span><span>Кутикула</span><i>→</i><span>Матрикс</span><i>→</i><span>Лунула</span><i>→</i><span>Нігтьова пластина</span><i>→</i><span>Нігтьове ложе</span><i>→</i><span>Гіпоніхій</span><i>→</i><span>Вільний край</span></div>
+<h3>Матрикс — зона росту нігтя</h3>
+<p>Матрикс розташований під проксимальним нігтьовим валиком. Саме тут формуються клітини, з яких утворюється нігтьова пластина. Пошкодження матриксу може призвести до зміни форми, товщини, структури або напрямку росту нігтя.</p>
+<div class="note"><div class="t">Майстру важливо пам’ятати</div><ul class="stop" style="margin:0">
+<li>не травмувати ділянку матриксу;</li>
+<li>не відсувати надмірно і не зрізати живі тканини;</li>
+<li>не працювати фрезою з надмірним тиском у зоні проксимального валика;</li>
+<li>не намагатися видалити всі шкірні структури навколо нігтя.</li></ul></div>
+<h3>Шари нігтьової пластини</h3>
+<p>Пластина складається приблизно з 80–150 шарів ороговілих клітин, основний компонент яких — кератин. Між шарами є жирові прошарки й вода.</p>
+<figure><img src="png/layers.png" style="width:62%;max-height:none;border-radius:0"></figure>
+<ul>
+<li><b>Дорсальний (верхній)</b> — найщільніший і найважливіший для нас: сухий, пористий, дає найкраще зчеплення зі штучним матеріалом.</li>
+<li><b>Проміжний</b> — основна частина товщини пластини. Якщо верхній шар пошкоджено, працюємо з ним, але зчеплення тут низьке й зростає ризик відшарувань.</li>
+<li><b>Вентральний (нижній)</b> — контактує з нігтьовим ложем; зчеплення з матеріалом немає зовсім.</li>
+</ul>
+<p>Що глибше шар, то ніготь м’якший і вологіший. Під час манікюру важливо зберігати природну товщину пластини: надмірне спилювання верхніх шарів призводить до стоншення, підвищеної чутливості й втрати міцності, а пошкодження нижніх — послаблює «якірні» волокна і деформує ніготь. Тому бережіть верхній шар під час опилу.</p>
+<h3>Шкіра навколо нігтя</h3>
+<ul>
+<li><b>Кутикула</b> — ороговілі клітини, які можна делікатно видаляти.</li>
+<li><b>Епоніхій</b> — жива тканина проксимального нігтьового валика.</li>
+<li><b>Птеригій</b> — тонка плівка ороговілих клітин, яка може прилягати до нігтьової пластини.</li>
+<li><b>Бокові валики</b> — шкірні складки з боків нігтя.</li>
+</ul>
+<div class="note"><div class="t">Важливо</div>Епоніхій — не кутикула. Це жива тканина, яку не потрібно зрізати.</div>
+<h3>Зона стресу</h3>
+<p>Зона максимального навантаження під час натиску на ніготь. Саме тут найчастіше ламаються нігті: через неправильну архітектуру або перепил бічних стінок можуть з’явитися тріщини «у м’ясо». Щоб укріпити зону стресу, ми вибудовуємо над нею апекс і робимо матеріал тут найтовщим.</p>
+<h3>Зони, які потребують особливої обережності</h3>
+<div class="tw"><table><tr><th>Зона</th><th>Можливий ризик</th><th>Правило роботи</th></tr>
+<tr><td><b>Матрикс</b></td><td>Пошкодження зони росту</td><td>Не травмувати і не працювати з надмірним тиском.</td></tr>
+<tr><td><b>Нігтьова пластина</b></td><td>Стоншення, чутливість</td><td>Не перепилювати натуральний ніготь.</td></tr>
+<tr><td><b>Проксимальний валик</b></td><td>Порізи, запалення</td><td>Працювати делікатно.</td></tr>
+<tr><td><b>Латеральні валики</b></td><td>Травмування бокових тканин</td><td>Не заглиблювати інструмент у пазухи.</td></tr>
+<tr><td><b>Гіпоніхій</b></td><td>Біль, пошкодження тканин</td><td>Не вичищати глибоко під вільним краєм.</td></tr>
+</table></div>
+
+<h3>Якщо сталася травма</h3>
+<p>Навіть у досвідченого майстра трапляються порізи. Головне — не панікувати і діяти за алгоритмом:</p>
+<ol>
+<li>Зупиніть роботу і притисніть місце стерильною серветкою, змоченою антисептиком (наприклад, хлоргексидином), доки кров не зупиниться.</li>
+<li>Не наносьте покриття на ранку і поруч із нею — матеріал не повинен потрапити у пошкоджену шкіру.</li>
+<li>Інструмент, що контактував із кров’ю, одразу відправте на дезінфекцію, ПСО і стерилізацію.</li>
+<li>Поясніть клієнтці, як доглядати за місцем пошкодження вдома.</li>
+</ol>
+<div class="sh pb"><div class="sn">7</div><div class="sr"><div class="k">День 1</div><h2 id="s17">Захворювання нігтів</h2></div></div>
+<div class="note"><div class="t">Правило</div>З хворими нігтями ми не працюємо і не покриваємо їх, хоч би як просив клієнт. Делікатно порадьте звернутися до дерматолога або подолога.</div>
+<h3>Інфекційні захворювання</h3>
+<ol>
+<li><b>Бактеріальні</b> (стафілококи, стрептококи, синьогнійна паличка): панарицій, пароніхія, псевдомонія.</li>
+<li><b>Вірусні:</b> герпес, вірус папіломи людини (бородавки).</li>
+<li><b>Грибкові</b> — найпоширеніші сьогодні. Оніхомікоз — грибок нігтів, дерматомікоз — грибок шкіри. Основні збудники: дерматофіти, дріжджові гриби (кандида) та недерматофітні (цвілеві) гриби.</li>
+</ol>
+<p><b>Ознаки грибкового ураження:</b> ніготь кришиться, змінює колір, розшаровується; може бути свербіж шкіри навколо.</p>
+<div class="note"><div class="t">Пам’ятайте</div>Не кожен грибок має характерний запах чи свербіж. Якщо є сумніви — не працюйте.</div>
+<h3>Оніхолізис</h3>
+<p>Відшарування нігтьової пластини від ложа. Причини:</p>
+<ul>
+<li>захворювання (наприклад, псоріаз);</li>
+<li>механічні пошкодження: удари, перепил апаратом або пилкою;</li>
+<li>кислотні бази або недополімеризований матеріал;</li>
+<li>довжина, що не відповідає пропорціям нігтьового ложа.</li>
+</ul>
+<h3>Як це виглядає</h3>
+<figure class="dgrid"><div><img src="png/dis/d1.jpg"><span>Оніхолізис</span></div><div><img src="png/dis/d2.jpg"><span>Оніхомікоз</span></div><div><img src="png/dis/d3.jpg"><span>Оніхомікоз</span></div><div><img src="png/dis/d4.jpg"><span>Оніхомікоз, оніхолізис</span></div><div><img src="png/dis/d5.jpg"><span>Хімічний і термічний опік</span></div><div><img src="png/dis/d6.jpg"><span>Хімічний опік</span></div><div><img src="png/dis/d7.jpg"><span>Хімічний опік</span></div><div><img src="png/dis/d8.jpg"><span>Псевдомонада</span></div><div><img src="png/dis/d9.jpg"><span>Псевдомонада</span></div><div><img src="png/dis/d10.jpg"><span>Бородавки</span></div><div><img src="png/dis/d11.jpg"><span>Бородавки</span></div><div><img src="png/dis/d12.jpg"><span>Бородавки</span></div></figure>
+
+<h3>Коли варто відмовити в процедурі</h3>
+<ul class="two">
+<li>почервоніння і набряк валиків;</li>
+<li>гній, біль, пульсація;</li>
+<li>пластина змінила колір, кришиться;</li>
+<li>відшарування від ложа;</li>
+<li>бородавки біля нігтя;</li>
+<li>відкриті ранки, тріщини.</li>
+</ul>
+<h3>Як делікатно сказати клієнтці</h3>
+<p>Говоріть спокійно, без діагнозів і без страшних слів — ви не лікар і не ставите діагноз. Наприклад: <i>«Я бачу, що ніготь змінився, і мені не хочеться вам нашкодити. Покажіть, будь ласка, його дерматологу або подологу — після його висновку я з радістю зроблю вам манікюр»</i>. Так ви зберігаєте і здоров’я клієнтки, і її довіру до вас.</p>
+<div class="sh pb"><div class="sn">8</div><div class="sr"><div class="k">День 1</div><h2 id="s18">Види манікюру</h2></div></div>
+<ul>
+<li><b>Класичний (обрізний).</b> Кутикулу зрізають ножицями або накожницями, попередньо розм’якшивши у ванночці чи ремувером. Мокру пластину не бажано пиляти, тому форму нігтям надають до початку процедури.</li>
+<li><b>Європейський (необрізний).</b> Ороговілу шкіру не зрізають: кутикулу відсувають апельсиновою паличкою або пушером, ороговілу тканину знімають скляною чи корундовою паличкою, пушером з «топориком» або фрезою. Зазвичай використовують ремувер.</li>
+<li><b>Апаратний.</b> Виконується лише фрезами, без ріжучого інструменту. Майстер підбирає абразив — від видалення ороговілої шкіри до ніжного полірування.</li>
+<li><b>Комбінований.</b> Поєднує апаратну обробку та зріз. Спочатку фрезою відкриваємо проксимальну складку, піднімаємо кутикулу й прибираємо птеригій, а залишки акуратно зрізаємо ножицями або накожницями. Так шкіра обробляється чисто й глибоко, а ризик порізів менший, ніж у класичному манікюрі. Саме його ми вивчаємо на курсі.</li>
+<li><b>Чоловічий.</b> Обробка шкіри делікатніша, неглибока, нігті поліруються. Чоловікам зазвичай важливий охайний, «непомітний» результат: коротка довжина, природна форма, рівні валики без задирок. Шкіра на чоловічих руках часто щільніша й грубіша, а пластина ширша, тому частіше роблять комбінований або апаратний манікюр. Замість кольорового покриття — полірування до матового чи легкого блиску, на прохання клієнта — тонке зміцнення або матовий топ.</li>
+<li><b>Дитячий.</b> Нігті дитини ще формуються, тому повноцінний обрізний манікюр не роблять (точно не до 14 років). Майстер підходить індивідуально: на тонкій шкірі прибирає лише задирки; якщо шкіра грубша — можна підняти кутикулу апельсиновою паличкою й злегка підрізати.</li>
+</ul>
+<figure class="dgrid t3"><div><img src="png/types/t1.jpg"><span>Комбі зі шліфовкою</span></div><div><img src="png/types/t2.jpg"><span>Класика по ремуверу</span></div><div><img src="png/types/t3.jpg"><span>Комбі по сухому</span></div><div><img src="png/types/t4.jpg"><span>Чоловічий комбінований</span></div><div><img src="png/types/t5.jpg"><span>Комбі з ремувером</span></div><div><img src="png/types/t6.jpg"><span>Апаратний чоловічий</span></div></figure>
+
+<h3>Як обрати вид манікюру</h3>
+<p>Вид манікюру обирають не за модою, а за станом шкіри.</p>
+<p><b>Тонка, суха шкіра</b> без зарослої кутикули — апаратний або європейський манікюр, щоб не травмувати її зайвий раз. Такій шкірі потрібна делікатна обробка дрібним абразивом і регулярний догляд олійкою та кремом між процедурами.</p>
+<p><b>Щільна кутикула і бічні валики, задирки</b> — комбінований, коли апаратом готуємо шкіру, а ножицями прибираємо залишки. Перед першою процедурою оцініть руки клієнтки і поясніть, що саме і чому ви будете робити.</p>
+<div class="note" style="margin-top:8mm"><div class="t">Висновок</div>Немає «найкращого» виду манікюру — є той, що підходить конкретній клієнтці. Оцінюйте шкіру перед кожною процедурою: її стан змінюється з сезоном, доглядом і віком. Добрий майстер володіє кількома техніками і вміє їх поєднувати.</div>
+<div class="sh pb"><div class="sn">9</div><div class="sr"><div class="k">День 1</div><h2 id="s19">Технологія комбі‑манікюру</h2></div></div>
+<h3>Крок 1. Відкриваємо проксимальну складку</h3>
+<p>Піднімаємо складку пушером. Якщо є склейки, які пушер не бере, — допомагаємо апельсиновою паличкою. Починаємо від одного синуса і підштовхувальними рухами йдемо до другого. Від того, наскільки правильно відкрита складка, залежать якість і чистота манікюру.</p>
+<div class="note"><div class="t">Важливо</div>Якщо не пропрацювати склейки й не звільнити «кишеню» під кутикулою, фреза-полум’я на високих обертах може розірвати епоніхій: з’явиться кров, і чистого манікюру не вийде.</div>
+<h4>Кому не підходить глибокий манікюр</h4>
+<ol>
+<li>Великі пальці: тут немає глибокої пазухи, кутикула часто прилипає через близьке розташування матриксу.</li>
+<li>Плаский проксимальний валик.</li>
+<li>Велика яскраво-біла м’яка лунка.</li>
+<li>Груба нерухома проксимальна складка.</li>
+<li>Не було манікюру понад 3 місяці.</li>
+</ol>
+<h3>Крок 2. Обробка фрезою «гостре полум’я»</h3>
+<p>Вичищаємо птеригій і заглиблюємося в проксимальну складку фрезою «гостре полум’я» діаметром 2,1–2,5 мм з червоною або синьою насічкою.</p>
+<p>Зараз також випускають фрези зі <b>змішаним абразивом</b> — з двома кільцями, синім і червоним. Вони поєднують зерно середньої та дрібної зернистості: обробляють впевненіше, ніж червона, але м’якше, ніж синя. Зручний універсальний варіант для кутикули середньої щільності.</p>
+<figure class="frow"><div><div class="fb"><img src="png/flame3.png"><span>Червона, синя та змішана насічка</span></div><img class="fw" src="png/flame-work.jpg"></div></figure>
+<p>Ліву частину нігтя й лівий бічний валик обробляємо на Forward, праву — на Reverse. Кут нахилу фрези — не більше 30° (слідкуйте за робочою зоною фрези), відхилення від центральної осі — від 20°.</p>
+<figure><img src="png/scheme.png" style="width:100%;max-height:none;border-radius:0"></figure>
+<h4>Основні правила</h4>
+<ol>
+<li>Рухи дугоподібні.</li>
+<li>Кожен новий рух захоплює попередній.</li>
+<li>По нігтьовій пластині рухаємося тільки в сторони.</li>
+<li>У синусі збільшуємо кут нахилу фрези.</li>
+</ol>
+<p>Огрубілі бічні валики проходимо центральною зоною фрези на трохи нижчій швидкості, ніж для кутикули, — приблизно 10–15 тис. обертів.</p>
+<div class="tw"><table class="fl"><tr><th>Насічка</th><th>Коли використовуємо</th><th>Швидкість</th></tr>
+<tr><td><b>Червона</b></td><td>Тонка, рвана, волога кутикула; не груба, але «гумова»</td><td>15–20 тис. об/хв</td></tr>
+<tr><td><b>Змішана</b><br><span style="font-size:9.5pt;white-space:nowrap">(синьо-червона)</span></td><td>Кутикула середньої щільності; універсальний варіант, коли червона слабка, а синя — зажорстка</td><td>15–18 тис. об/хв</td></tr>
+<tr><td><b>Синя</b></td><td>Груба «гумова» кутикула, гіперкератоз, тверда, широка суха кутикула</td><td>12–18 тис. об/хв</td></tr></table></div>
+
+<h3>Крок 3. Зріз кутикули</h3>
+<div class="lamp"><div><p>Зріз можна виконувати по-мокрому або по-сухому, ножицями чи накожницями. На курсі ми зрізаємо ножицями. Якщо навколо нігтя чи в бічних складках є дрібні пошкодження шкіри, можна доопрацювати накожницями.</p></div><img src="png/cut.jpg" style="width:26%;max-height:none;border-radius:8pt;border:0.6pt solid #C9A96E"></div>
+<h4>Правила зрізу</h4>
+<ul>
+<li>Кут нахилу лез однаковий: у синусах приблизно 45°, у центрі — строго 90°.</li>
+<li>Нижнє лезо спирається на нігтьову пластину для стійкості.</li>
+<li>Кожен надріз — у середньому не більше 2 мм.</li>
+<li>Лезо лежить строго паралельно лінії кутикули, кінчик ніколи не дивиться у валик.</li>
+<li>Зрізаємо строго по межі сухої шкіри, щоб не зачепити живу тканину й не спровокувати рубці чи задирки.</li>
+</ul>
+<p>Тримайте інструмент упевнено, щоб легко «прицілюватися» в потрібне місце. Відводьте «хвостик» зрізаної кутикули вбік — так легше побачити, де робити наступний надріз.</p>
+<h4>Хват і опора руки</h4>
+<p>Ножиці тримаємо легко, без напруження: великий палець — у верхньому кільці, безіменний — у нижньому, середній підтримує інструмент знизу. Вказівний палець лежить уздовж ножиць і направляє їх. Робоча рука має опору — лікоть притиснутий до тіла або спирається на стіл, а мізинець чи безіменний палець торкається руки клієнтки. Так ножиці не «гуляють», і зріз виходить рівним.</p>
+<p>Пальцем іншої руки трохи відтягуйте валик клієнтки від нігтя, щоб відкрити лінію кутикули. Працюйте кінчиками лез, короткими надрізами, і не стискайте кільця до упору: лезам достатньо зійтися на кінчику.</p>
+<figure><img src="png/grip.png" style="width:72%;max-height:none;border-radius:0"></figure>
+<h4>Чому не виходить рівний зріз</h4>
+<ul class="two">
+<li>Ножиці затупилися.</li><li>Неправильний хват ножиць.</li><li>Неправильне положення ножиць.</li><li>Лікоть робочої руки не притиснутий до тіла.</li><li>Втрачається лінія зрізу.</li><li>Кутикула погано підготовлена.</li></ul>
+<h3>Крок 4. Ремувер або шліфування</h3>
+<p><b>По-мокрому</b> використовуємо ремувер — засіб, що розм’якшує кутикулу. Наносимо його безконтактно. Ремувери бувають кислотні й лужні, і головне — знати, як нейтралізувати (зупинити) їхню дію. Я працюю м’якими кислотними ремуверами, які нейтралізуються мильною водою (достатньо протерти нігті вологою серветкою), або лужними з сечовиною, які нейтралізуються водою.</p>
+<p><b>Після зрізу по-сухому</b> обов’язково шліфуємо лінію зрізу фрезою-полум’ям, кулею або силікон-карбідним шліфувальником на невисокій швидкості — 5–8 тис. обертів.</p>
+
+<h3>Часті помилки початківців</h3>
+<ul>
+<li>Завелика швидкість фрезера на шкірі — замість обробки виходить опік або «сходинка».</li>
+<li>Сильний тиск — фреза має ковзати, а не втискатися в шкіру.</li>
+<li>Обробка «про запас» — зняли більше, ніж потрібно, і шкіра почервоніла та запалилася.</li>
+<li>Різні лінії зрізу на пальцях — перевіряйте, щоб контур був однаковий на всіх нігтях.</li>
+</ul>
+<h3>Завершення манікюру</h3>
+<p>Після обробки нанесіть на кутикулу олійку та злегка вмасажуйте: шкіра стане м’якшою, а зріз — менш помітним. Якщо далі буде покриття, олійку наносять лише в самому кінці роботи, бо жир на пластині погіршує зчеплення.</p>
+<p>Наостанок дайте клієнтці прості рекомендації: щодня наносити олійку на кутикулу, користуватися кремом для рук, мити посуд і працювати з побутовою хімією в рукавичках. Від цього напряму залежить, як виглядатиме шкіра до наступного візиту.</p>
+<div class="note"><div class="t">Порада</div>На старті не женіться за швидкістю. Спершу — чистота і безпека, а швидкість прийде з практикою, коли руки запам’ятають рухи.</div>
+<!-- ================= ДЕНЬ 2 ================= -->
+<div class="notep"><div class="nk">Після дня 1</div><div class="nh">Нотатки</div><div class="nl"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+<div class="notep p2"><div class="nl" style="margin-top:0"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+<div class="day"><div class="ph" style="top:0mm"><img src="ph/day-nude.jpg"></div><div class="dt"><div class="dn">02</div><div class="k">Впевнений старт · День 2</div><h1>Архітектура<br>і базова система</h1><div class="line"></div><div class="st">Стерилізація, зняття покриття, підготовка нігтя,<br>матеріали, покриття базою та архітектура</div></div></div>
+
+<div class="sh"><div class="sn">1</div><div class="sr"><div class="k">День 2</div><h2 id="s21">Дезінфекція і стерилізація</h2></div></div>
+<div class="note"><div class="t">Головне правило</div>Усе, чим ви працюєте з клієнтом, має бути або одноразовим, або проходити повну обробку.</div>
+<p>Майстри манікюру керуються Наказом МОЗ № 552 від 11.08.2014 «Про затвердження Державних санітарних норм та правил “Дезінфекція, передстерилізаційне очищення та стерилізація медичних виробів в закладах охорони здоров’я”».</p>
+<p>Згідно з ними, вироби, що контактують зі шкірою, кров’ю чи раною і можуть їх пошкодити, проходять три послідовні етапи: <b>дезінфекцію</b>, <b>ПСО</b> (передстерилізаційне очищення) і <b>стерилізацію</b>. Усі маніпуляції з дезінфекції та ПСО — тільки в рукавичках.</p>
+<h3>Етап 1. Дезінфекція</h3>
+<p>Знищує патогенні й умовно-патогенні мікроорганізми на інструментах. Інструменти повністю занурюють у робочий розчин у спеціальній ємності. Розчин готують за інструкцією до засобу, обираючи режим «дезінфекція, поєднана з ПСО».</p>
+<figure class="prow"><div style="gap:12mm"><img src="png/dez1.png" style="height:40mm;max-width:32%"><img src="png/dez2.png" style="height:40mm;max-width:32%"><img src="png/dez3.png" style="height:40mm;max-width:32%"></div><figcaption>Приклади засобів для дезінфекції та ПСО</figcaption></figure>
+<p>На цьому етапі гинуть віруси, що передаються через кров (ВІЛ, гепатити, ВПЛ тощо). А от гриби вміють пристосовуватися: у несприятливому середовищі близько 70% гине, а 30% утворюють спори, які згодом знову ростуть. Тому <b>дезінфекція не знищує гриби на 100%</b> — для цього потрібна стерилізація.</p>
+<ul>
+<li>Способи: ручний (замочування в контейнері) або механічний (ультразвукова мийка).</li>
+<li>Концентрацію, час експозиції й термін придатності дивіться в інструкції до засобу.</li>
+<li>Готовий розчин зберігається в середньому 25–30 днів, а той, що вже використовується, — 7–10 днів або до зміни кольору, появи осаду.</li>
+<li>Засіб варто міняти (ротувати) кожні 3 місяці.</li>
+<li>Фрези рекомендую дезінфікувати окремо, у розчині для стоматологічних фрез (наприклад, Діазол, Саноборенбад).</li>
+</ul>
+<h3>Етап 2. ПСО (передстерилізаційне очищення)</h3>
+<p>Видаляє з інструментів білкові, жирові й механічні забруднення та залишки матеріалу. Кожен інструмент миють щіткою в тому ж розчині, де він проходив дезінфекцію, потім промивають під проточною водою. Механізований спосіб — ультразвукова мийка.</p>
+<p><b>Сушіння:</b> у сухожарі при 85 °C — 20 хвилин, або природне — на чистій серветці 6–8 годин (наприклад, на ніч).</p>
+<h3>Етап 3. Стерилізація</h3>
+<p>Знищує всі мікроорганізми, включно зі спорами грибів. Повітряний метод (сухожар): 180 °C — 60 хвилин або 200 °C — 30 хвилин; допустиме відхилення ±3 °C. Основні види стерилізаторів — сухожарова шафа та автоклав.</p>
+<figure class="dgrid t2"><div><img src="png/st-dry.png"><span>Сухожар (сухожарова шафа)</span></div><div><img src="png/st-auto.png"><span>Автоклав</span></div></figure>
+<p>Інструменти стерилізують у дозволених пакувальних матеріалах (крафт-пакетах). Без упаковки — лише якщо використаєте їх протягом години.</p>
+<figure class="prow"><div style="gap:8mm"><img src="png/kraft1.png" style="height:44mm;max-width:23%"><img src="png/kraft2.png" style="height:44mm;max-width:23%"><img src="png/kraft3.png" style="height:44mm;max-width:23%"><img src="png/kraft4.png" style="height:44mm;max-width:23%"></div><figcaption>Комбіновані та крафт-пакети для стерилізації</figcaption></figure>
+<div class="note"><div class="t">Індикатори</div>Індикатор 1 класу на крафт-пакеті показує лише, що пакет нагрівався, — без точної температури й часу. Щоб контролювати роботу стерилізатора, використовуйте індикатори 4 класу: вони фіксують досягнення потрібних температури й часу. Їх кладуть усередину пакета та в камеру.</div>
+<h3>Обробка поверхонь</h3>
+<ul>
+<li><b>Поточне прибирання</b> — вологе прибирання підлоги, меблів, обладнання й дверей не рідше двох разів на день (зокрема після роботи) засобами з миючою та дезінфікуючою дією. Для санвузлів — окремий інвентар.</li>
+<li><b>Генеральне прибирання</b> — не рідше разу на тиждень: миють і дезінфікують стіни, підлогу, плінтуси, двері, вікна, меблі та обладнання.</li>
+</ul>
+
+<h3>Зберігання стерильного інструменту</h3>
+<ul>
+<li>Відкривайте крафт-пакет при клієнтці — це найкращий доказ вашої безпеки.</li>
+<li>Пакет пошкоджений, вологий або без індикатора, що змінив колір, — інструмент вважаємо нестерильним і стерилізуємо повторно.</li>
+<li>Термін зберігання інструменту в запаяному пакеті дивіться в інструкції до пакетів.</li>
+<li>Інструмент без пакета, що лежить на столі, вже не є стерильним.</li>
+</ul>
+<div class="sh pb"><div class="sn">2</div><div class="sr"><div class="k">День 2</div><h2 id="s22">Зняття покриття фрезером</h2></div></div>
+<p>Для зняття штучного покриття використовують <b>твердосплавні</b> або <b>керамічні</b> фрези різного діаметра, форми й насічки.</p>
+<div class="lamp"><div><h4>Твердосплавна фреза (ТВС)</h4><p>Суцільнометалева фреза з карбіду вольфраму з прямою, косою або хрестоподібною насічкою. Міцна, довго служить і майже не тупиться. Бувають звичайні та реверсивні (для лівшів). Метал добре проводить тепло, тому працюйте без тиску й робіть паузи, щоб не перегріти ніготь.</p></div><img src="png/tvs.png" style="width:40%"></div>
+<div class="lamp"><img src="png/ceram.png" style="width:34%"><div><h4>Керамічна фреза</h4><p>Фреза зі спеціальної кераміки, китайського чи німецького виробництва — вони відрізняються ціною й терміном служби. Легша за металеву, менше гріється і вібрує, насічка не забивається пилом і не іржавіє. Але кераміка крихкіша за ТВС: фрезу не можна кидати й ударяти, бо вона може тріснути.</p></div></div>
+<ul>
+<li><b>Ресурс:</b> орієнтовно 50–100 клієнтів. Згодом насічки тупляться, вісь збивається, хвостовик відхиляється вбік.</li>
+<li>За формою бувають конус, «кукурудза», циліндр, куля.</li>
+</ul>
+<figure class="ngrid"><div><img src="png/notchN1.png"><span>Дуже велика</span></div><div><img src="png/notchN2.png"><span>Велика</span></div><div><img src="png/notchN3.png"><span>Середня<br>(прямопоперечна)</span></div><div><img src="png/notchN4.png"><span>Дрібна</span></div><div><img src="png/notchN5.png"><span>Супердрібна</span></div><figcaption>Види насічки твердосплавних фрез</figcaption></figure>
+<p>Колір насічки показує жорсткість — глибину насічки й розмір «ножів». Для м’якого матеріалу (гель-лак) рекомендую червону та синю насічку, для гелю — синю, фіолетову або зелену.</p>
+
+<h3>Як знімаємо</h3>
+<ul>
+<li>Режим Forward, швидкість 20–30 тис. обертів.</li>
+<li>Ручку апарата тримаємо, як кулькову ручку.</li>
+<li>Зняття триває 5–7 хвилин, максимум 15 (на довгих товстих нігтях).</li>
+</ul>
+<h4 style="margin-top:6pt">Чому знімаємо довго?</h4>
+<p>Найчастіше зняття затягується, коли фреза надто м’яка для покриття клієнтки: дрібна насічка не бере щільний матеріал. Так само сповільнюють роботу малий діаметр фрези, повільні рухи і великий об’єм матеріалу на нігтях. А ще — відсутність чіткої техніки: коли немає послідовності, доводиться повертатися до вже оброблених ділянок.</p>
+<h4>Чому пече?</h4>
+<p>Відчуття печіння означає, що ніготь перегрівся. Причин кілька: фреза забилася пилом або затупилася і вже не ріже, а тре; рухи надто повільні; майстер сильно тисне на фрезу або тримає її на одному місці. Щоб цього уникнути, працюйте легкими рухами без тиску, постійно ведіть фрезу по нігтю і вчасно очищуйте та міняйте її.</p>
+<div class="note" style="margin-top:8mm"><div class="t">Висновок</div>Швидке й безпечне зняття — це правильно підібрана фреза, легкі безперервні рухи без тиску і чітка послідовність. Якщо зняття затягується або клієнтці пече — зупиніться й перевірте фрезу, швидкість і техніку.</div>
+
+<div class="sh pb"><div class="sn">3</div><div class="sr"><div class="k">День 2</div><h2 id="s23">Підготовка нігтя до покриття</h2></div></div>
+<p>Підготовка буває <b>механічна</b> і <b>хімічна</b>.</p>
+<p><b>Механічна</b> — обробка фрезою або пилкою, щоб зняти з пластини ліпідний (жировий) шар.</p>
+<p><b>Хімічна</b> — три етапи: <b>1. Очищення → 2. Дегідратація → 3. Ґрунтування.</b></p>
+<h3>1. Очищення: клінсер</h3>
+<div class="lamp"><div><p>Клінсер прибирає бруд, пил і верхній ліпідний шар, допомагаючи матеріалу триматися якомога довше. Розчинники в його складі розчиняють жир і воду на нігті — і їх можна просто витерти. Зазвичай клінсером також знімають липкий шар і чистять ворс кистей.</p>
+<p><b>Склад:</b> в основі — ізопропіловий спирт; також можуть бути ацетон, етилацетат, у невеликій кількості вітаміни, олії, вода, ароматизатори.</p></div><div style="flex:0 0 40%;display:flex;gap:3mm;justify-content:center;align-items:flex-end"><img src="png/cln1.png" style="height:46mm;width:auto;max-width:32%;object-fit:contain"><img src="png/cln2.png" style="height:46mm;width:auto;max-width:32%;object-fit:contain"><img src="png/cln3.png" style="height:46mm;width:auto;max-width:32%;object-fit:contain"></div></div>
+<div class="lamp" style="align-items:center"><div><div class="note"><div class="t">Важливо</div>Не використовуйте як клінсер етиловий спирт: він випаровується значно повільніше за ізопропіловий, а технічний етиловий спирт може містити домішки, що погіршують зчеплення або викликають алергію. І пам’ятайте: клінсери з водою у складі — не дегідратори.</div></div><img src="png/spirt-bad.png" style="width:22%;max-height:none"></div>
+<h3>2. Дегідратація: дегідратор</h3>
+<div class="lamp"><div style="flex:0 0 38%;display:flex;gap:3mm;justify-content:center;align-items:flex-end"><img src="png/deh1.png" style="height:36mm;width:auto;max-width:32%;object-fit:contain"><img src="png/deh2.png" style="height:36mm;width:auto;max-width:32%;object-fit:contain"><img src="png/deh3.png" style="height:36mm;width:auto;max-width:32%;object-fit:contain"></div><div><p>Дегідратор тимчасово видаляє вологу з поверхні нігтя, не порушуючи його pH. Тому всі наступні етапи виконуємо одразу після нього. Наносимо лише на очищений ніготь — інакше дегідратор «збере» жир і з’являться відшарування. Його можна наносити кілька разів (до 10): він випаровується швидше, ніж проникає, тож шкоди не завдає.</p>
+<p><b>Склад:</b> ізопропіловий спирт, бутилацетат, ацетон — без олій і води.</p></div></div>
+<h3>3. Ґрунтування: праймер</h3>
+<p>Праймер забезпечує зчеплення (адгезію) матеріалу з нігтем. Бувають <b>кислотні</b> (на основі метакрилової кислоти) і <b>безкислотні</b> (ультрабонди — містять кислоту, але значно менше). У роботі краще використовувати безкислотні.</p>
+<div class="lamp"><div><p><b>Кислотний праймер</b> працює як «липучка»: його молекули одним кінцем чіпляються до нігтя, іншим вступають у реакцію з матеріалом.</p></div><div style="flex:0 0 38%;display:flex;gap:3mm;justify-content:center;align-items:flex-end"><img src="png/prm1.png" style="height:34mm;width:auto;max-width:32%;object-fit:contain"><img src="png/prm2.png" style="height:34mm;width:auto;max-width:32%;object-fit:contain"><img src="png/prm3.png" style="height:34mm;width:auto;max-width:32%;object-fit:contain"></div></div>
+<div class="lamp"><div style="flex:0 0 38%;display:flex;gap:3mm;justify-content:center;align-items:flex-end"><img src="png/ub1.png" style="height:34mm;width:auto;max-width:32%;object-fit:contain"><img src="png/ub2.png" style="height:34mm;width:auto;max-width:32%;object-fit:contain"><img src="png/ub3.png" style="height:34mm;width:auto;max-width:32%;object-fit:contain"></div><div><p><b>Безкислотний праймер (ультрабонд)</b> — як двосторонній скотч: дає зчеплення безпосередньо з кератином нігтя.</p></div></div>
+<p><b>Про pH.</b> Безпечним для контакту вважається засіб, чий pH відрізняється від pH поверхні не більше ніж на 2 одиниці. pH нігтя в середньому 7,3, тож для нігтя безпечні засоби з pH вище 5. pH шкіри — близько 5,5, тому надто лужні засоби (pH 7,5–8) небезпечні при контакті з кутикулою.</p>
+<p><b>Адгезія</b> — притягання молекул однієї поверхні до молекул іншої.</p>
+<p><b>Когезія</b> — сила зчеплення молекул усередині самого матеріалу.</p>
+<p>Від якості праймера й правильного нанесення залежить, як довго триматиметься покриття: адгезив розтікається поверхнею й заповнює всі мікронерівності.</p>
+<div class="note"><div class="t">Як наносити</div>Праймер наносимо напівсухою кистю з невеликим відступом від кутикули й чекаємо, доки він подіє.</div>
+<p><b>Бондер</b> — допоміжний засіб для покращення зчеплення в окремих системах матеріалів. Використовуйте його за інструкцією виробника.</p>
+<div class="note"><div class="t">Важливо</div>Клінсер, дегідратор, праймер і бондер — не взаємозамінні засоби. Не потрібно використовувати всі продукти одночасно, якщо цього не передбачає система матеріалів. Призначення кожного засобу перевіряйте за етикеткою.</div>
+
+
+<div class="note" style="margin-top:10mm"><div class="t">Висновок</div>Якісна підготовка — половина успіху покриття. Послідовність завжди однакова: механічна обробка, очищення клінсером, дегідратація і праймер. Кожен засіб виконує своє завдання, тому дотримуйтеся послідовності й не замінюйте один засіб іншим. Наносьте матеріал одразу після підготовки і не торкайтеся нігтів пальцями — тоді покриття триматиметься довго й без відшарувань.</div>
+<div class="sh pb"><div class="sn">4</div><div class="sr"><div class="k">День 2</div><h2 id="smat">Види матеріалів для манікюру</h2></div></div>
+<p>Матеріали для манікюру відрізняються складом, консистенцією, властивостями і призначенням. Щоб правильно обрати продукт, майстер враховує стан натурального нігтя, його довжину, форму, гнучкість і бажаний результат.</p>
+<h3>Бази</h3>
+<p>База — матеріал, який використовують як основу для подальшого покриття. За властивостями бази бувають еластичні й жорсткі, за консистенцією — рідкі й густі.</p>
+<div class="tw"><table><tr><th>Вид бази</th><th>Особливості</th><th>Призначення</th></tr>
+<tr><td><b>Класична</b></td><td>Густина й еластичність різні, залежно від виробника.</td><td>Базовий шар.</td></tr>
+<tr><td><b>Каучукова</b></td><td>Часто має підвищену еластичність і в’язкість.</td><td>Робота з натуральною пластиною, якщо властивості відповідають її стану.</td></tr>
+<tr><td><b>Камуфлююча</b></td><td>Має пігмент, приховує нерівномірність кольору пластини.</td><td>Натуральні відтінки; самостійне покриття, основа для френча й дизайнів.</td></tr>
+<tr><td><b>Жорстка</b></td><td>Менш гнучка, ніж еластичні бази.</td><td>Укріплення в межах рекомендацій виробника.</td></tr>
+<tr><td><b>Fiber-база</b></td><td>Містить волокна або армувальні компоненти.</td><td>Додаткова підтримка пластини, залежно від продукту.</td></tr>
+</table></div>
+<div class="note"><div class="t">Важливо</div>Не кожна база підходить для створення архітектури чи значного укріплення. Враховуйте властивості конкретного продукту.</div>
+<h3>Гелі</h3>
+<p>Гель — моделювальний матеріал для укріплення натуральних нігтів, корекції архітектури та нарощування.</p>
+<p>Чим рідший гель, тим легше він самовирівнюється, але тим складніше втримати його біля бічних валиків — він може затекти під шкіру. Густий гель тримає форму, тому з ним зручно викладати апекс. Гель завжди наносять на базу або сумісний праймер і полімеризують кожен шар.</p>
+<div class="tw"><table><tr><th>Вид гелю</th><th>Консистенція</th><th>Призначення</th></tr>
+<tr><td><b>Рідкий</b></td><td>Рідкий, легко розподіляється.</td><td>Тонке укріплення, вирівнювання, техніка «без опилу».</td></tr>
+<tr><td><b>Builder Gel (білдер)</b></td><td>Середньої або високої густини.</td><td>Укріплення та моделювання.</td></tr>
+<tr><td><b>Гель-желе, гель-суфле</b></td><td>Дуже густий, тримає форму.</td><td>Моделювання, нарощування, відновлення форми.</td></tr>
+<tr><td><b>Камуфлюючий</b></td><td>Містить пігмент.</td><td>Натуральний відтінок нігтя.</td></tr>
+<tr><td><b>Полігель / акригель</b></td><td>Густа пластична консистенція.</td><td>Моделювання, укріплення, ремонт.</td></tr>
+</table></div>
+<p><b>Полігель і акригель</b> — в’язкі матеріали, що поєднують твердість гелю й еластичність бази. Вони не розтікаються так швидко, як рідкі гелі, тож форму легко контролювати під час викладання. Підходять для моделювання, укріплення та ремонту окремих ділянок. Працюють із ними спеціальними інструментами й рідиною, якщо це передбачено системою, а полімеризують за інструкцією виробника.</p>
+<h3>Гель-лаки</h3>
+<p>Гель-лак — матеріал для кольорового покриття. Його наносять поверх бази або іншого сумісного матеріалу.</p>
+<p>Від щільності пігменту залежить кількість шарів: щільні гель-лаки перекривають у 1–2 шари, напівпрозорі потребують 2–3. Наносьте колір тонко — товстий шар гірше полімеризується, може зморщитися в лампі й відшаруватися.</p>
+<div class="tw"><table><tr><th>Вид</th><th>Особливості</th><th>На що звернути увагу</th></tr>
+<tr><td><b>Класичний</b></td><td>Рівномірний колір.</td><td>Тонкі шари.</td></tr>
+<tr><td><b>Камуфлюючий</b></td><td>Ніжні натуральні відтінки.</td><td>Рівномірність кольору.</td></tr>
+<tr><td><b>Високопігментований</b></td><td>Насичений колір.</td><td>Не наносити товстим шаром.</td></tr>
+<tr><td><b>Напівпрозорий</b></td><td>Ефект прозорості.</td><td>Кількість шарів впливає на насиченість.</td></tr>
+<tr><td><b>Jelly</b></td><td>Напівпрозорий желеподібний ефект.</td><td>Можна створити багатошаровий колір.</td></tr>
+<tr><td><b>Світловідбивний</b></td><td>Частинки, що відбивають світло.</td><td>Рівномірний розподіл частинок.</td></tr>
+<tr><td><b>Магнітний Cat Eye</b></td><td>Магнітні частинки.</td><td>Потрібен магніт.</td></tr>
+<tr><td><b>З шимером</b></td><td>Дрібні блискучі частинки.</td><td>Рівномірний розподіл.</td></tr>
+<tr><td><b>З глітером</b></td><td>Декоративні блискітки.</td><td>Контроль товщини покриття.</td></tr>
+</table></div>
+<h3>Топи</h3>
+<p>Топ — фінішний матеріал, що захищає покриття і створює бажаний ефект.</p>
+<p>Топи бувають з липким шаром і без нього. Липкий шар після лампи знімають безворсовою серветкою з клінсером; топ без липкого шару нічим не протирають.</p>
+<div class="tw"><table><tr><th>Вид топа</th><th>Особливості</th></tr>
+<tr><td><b>Глянцевий</b></td><td>Блискуча поверхня.</td></tr>
+<tr><td><b>Матовий</b></td><td>Матовий ефект.</td></tr>
+<tr><td><b>Без липкого шару</b></td><td>Не потребує зняття дисперсії після полімеризації, якщо це передбачено виробником.</td></tr>
+<tr><td><b>З липким шаром</b></td><td>Після полімеризації має дисперсійний шар.</td></tr>
+<tr><td><b>З шимером / глітером</b></td><td>Дрібні або більші блискучі частинки.</td></tr>
+<tr><td><b>Захисний</b></td><td>Може мати спеціальні властивості, наприклад підвищену стійкість до подряпин.</td></tr>
+</table></div>
+<h3>Порівняння основних матеріалів</h3>
+<div class="tw"><table><tr><th>Матеріал</th><th>Основне призначення</th><th>Чи формує архітектуру</th></tr>
+<tr><td><b>База</b></td><td>Основа для покриття.</td><td>Лише в межах властивостей конкретної бази.</td></tr>
+<tr><td><b>Гель</b></td><td>Укріплення та моделювання.</td><td>Так.</td></tr>
+<tr><td><b>Полігель / акригель</b></td><td>Укріплення та моделювання.</td><td>Так.</td></tr>
+<tr><td><b>Гель-лак</b></td><td>Колір.</td><td>Ні.</td></tr>
+<tr><td><b>Топ</b></td><td>Захист і фінішне оформлення.</td><td>Ні.</td></tr>
+</table></div>
+<div style="break-inside:avoid"><h3>Як обрати матеріал</h3>
+<p>Оцініть:</p>
+<ul>
+<li>довжину натурального нігтя;</li>
+<li>його природну форму;</li>
+<li>гнучкість і товщину пластини;</li>
+<li>стан вільного краю;</li>
+<li>наявність пошкоджень;</li>
+<li>бажаний результат;</li>
+<li>сумісність матеріалів у системі;</li>
+<li>рекомендації виробника щодо нанесення та полімеризації.</li>
+</ul>
+<div class="note"><div class="t">Пам’ятайте</div>Не існує одного матеріалу, який однаково добре працює на всіх нігтях. Правильний вибір залежить від конкретної ситуації.</div></div>
+<h3>Чому важлива одна система</h3>
+<p>Матеріали одного виробника розроблені так, щоб поєднуватися між собою: база, колір і топ мають близький склад і полімеризуються в однакових умовах. Коли змішуєте продукти різних брендів, шари можуть погано зчіплюватися, недосихати або, навпаки, перегріватися в лампі. Наслідок — відшарування, сколи й алергічні реакції. Якщо все ж поєднуєте матеріали різних виробників, обов’язково знімайте липкий шар між шарами.</p>
+<div class="note" style="margin-top:8mm"><div class="t">Висновок</div>Кожен матеріал має своє завдання: база — основа покриття, гель і полігель будують архітектуру, гель-лак дає колір, а топ захищає. Працюйте в одній системі матеріалів і завжди дотримуйтеся рекомендацій виробника щодо нанесення й полімеризації — так покриття буде міцним і довговічним.</div>
+
+<div class="sh pb"><div class="sn">5</div><div class="sr"><div class="k">День 2</div><h2 id="s24">Бази та покриття базою</h2></div></div>
+<p>База — основа трифазної системи гель-лаку (база — колір — топ) і завжди перший шар. Її завдання — вирівняти поверхню нігтя й підготувати його до кольору.</p>
+<p>Бази відрізняються за властивостями (еластичні та жорсткі) і консистенцією — від рідких до дуже густих. Що густіша база, то довше й важче вона вирівнюється. Усі види баз зібрані в розділі «Види матеріалів для манікюру».</p>
+<p>Від бази залежить, скільки триматиметься все покриття: якщо відшаровується база, разом із нею відходять колір і топ. Тому на цьому етапі не поспішайте. Як зрозуміти, що база лягла правильно: при погляді збоку поверхня рівна, без хвиль і ямок; матеріал не торкається шкіри.</p>
+<h3>Нанесення бази</h3>
+<ol>
+<li>Спочатку тонким шаром «втираємо» базу в нігтьову пластину. Потім беремо краплю, підштовхуємо її вперед до кутикули й синусів і тонкою кистю розтягуємо назад до вільного краю. Базу наносимо близько або встик до кутикули й бічних пазух.</li>
+<li>За потреби перевертаємо руку клієнта долонею вгору на 3–4 секунди (залежно від густоти матеріалу). Повернувши руку, проходимо тонким пензликом по точках росту й перевіряємо, чи вони добре перекриті.</li>
+<li>Перевіряємо, чи все рівно, і сушимо за інструкцією виробника — зазвичай 60–120 секунд. Можна працювати «конвеєром» із проміжною сушкою 20–30 секунд.</li>
+</ol>
+<figure class="dgrid" style="gap:3mm 3mm"><div><img src="png/base1.jpg" style="aspect-ratio:4/5"><span>Тонкий шар «втираємо»</span></div><div><img src="png/base2.jpg" style="aspect-ratio:4/5"><span>Крапля біля кутикули</span></div><div><img src="png/base3.jpg" style="aspect-ratio:4/5"><span>Протягуємо до краю</span></div><div><img src="png/base4.jpg" style="aspect-ratio:4/5"><span>Перевертаємо ніготь для вирівнювання матеріалу</span></div></figure>
+<h3>Що спричиняє алергію на гель-лак?</h3>
+<p>Сильний алерген — дисперсійний (липкий) шар, що залишається після полімеризації. Клієнтам, схильним до алергії (почервоніння, лущення, пухирці з рідиною, свербіж навколо нігтя), підбирайте якісні гіпоалергенні низькокислотні бази, працюйте дуже акуратно, щоб матеріал не потрапляв на шкіру, і ретельно знімайте липкий шар.</p>
+
+<h3>Як обрати базу</h3>
+<p>Тонким, гнучким і м’яким нігтям потрібна еластична база: вона рухається разом із пластиною й не тріскається. Для щільних і твердих нігтів підійде жорсткіша база — вона краще тримає форму. Якщо ніготь шаруватий або з відшаруваннями вільного краю, обирайте густу базу, яка добре вирівнює й укріплює. Для коротких натуральних нігтів зазвичай достатньо рідкої або середньої консистенції.</p>
+<div class="note" style="margin-top:8mm"><div class="t">Висновок</div>База — фундамент усього покриття. Підбирайте її під стан нігтя, наносьте тонко й акуратно, не торкаючись шкіри, і завжди перевіряйте поверхню збоку перед сушкою. Якісно нанесена база — запорука того, що покриття триматиметься весь термін носіння.</div>
+<div class="sh pb"><div class="sn">6</div><div class="sr"><div class="k">День 2</div><h2 id="s25">Архітектура і форма нігтя</h2></div></div>
+<h3>Пилки</h3>
+<p>Пилки бувають на дерев’яній основі (найтонші), пластикові (товщі, з прошарком), а також металеві чи дерев’яні основи зі змінними файлами. За формою — овальні, бумеранг, прямокутні, півмісяць, ромбоподібні та фігурні.</p>
+<p>Жорсткість пилки вимірюють у грітах — це кількість абразивних частинок на 1 см². Що більше частинок, то вони дрібніші і пилка м’якша.</p>
+<ul>
+<li><b>до 150 гріт</b> — грубі, для жорстких штучних матеріалів;</li>
+<li><b>180–240 гріт</b> — середні й м’які, для натуральних нігтів;</li>
+<li><b>понад 240 гріт</b> — м’які полірувальники.</li>
+</ul>
+<div class="note"><div class="t">Пам’ятайте</div>Пилки — одноразовий витратний матеріал. Металеві основи для змінних файлів проходять дезінфекцію та стерилізацію.</div>
+<p><b>Правильний хват:</b> тримайте пилку всією рукою — чотири пальці знизу, великий зверху, і не за край, а ближче до середини.</p>
+<figure class="prow"><div style="gap:12mm;align-items:flex-end"><img src="png/file1.png" style="height:38mm"><img src="png/file3.png" style="height:38mm"><img src="png/file4.png" style="height:38mm"></div><figcaption>Одноразові пилки та металеві основи зі змінними файлами</figcaption></figure>
+<p>До опилу форми можна переходити після манікюру або після зняття покриття й корекції базою. Довжину вимірюємо від кутикули до кінця вільного краю, а не до лінії посмішки.</p>
+
+<h3>Що таке архітектура</h3>
+<p>Архітектура нігтя — це правильна побудова його форми, товщини, вигинів і розподілу матеріалу. Вона визначає не лише зовнішній вигляд покриття, а й його міцність, стійкість до навантаження та здатність зберігати форму під час носіння.</p>
+<p>Правильно побудований ніготь:</p>
+<ul class="two">
+<li>відповідає природній формі пальця;</li>
+<li>має правильну центральну вісь;</li>
+<li>симетричний;</li>
+<li>має плавні поздовжню та поперечну арки;</li>
+<li>має правильно сформовану зону апексу;</li>
+<li>не має надлишкової товщини;</li>
+<li>зберігає міцність у зоні навантаження.</li>
+</ul>
+<h3>Архітектура нігтя: основні поняття</h3>
+<figure><img src="png/arch.png" style="width:100%;max-height:none;border-radius:0"></figure>
+<ol class="long">
+<li><b>Центральна вісь пальця</b> — уявна лінія, що ділить палець навпіл. Орієнтир для бічних паралелей «клюючого» нігтя та нігтів із перепиленими бічними стінками.</li>
+<li><b>Центральна вісь нігтя</b> — ділить пластину навпіл. Орієнтир для паралелей у квадратних формах і для звуження бічних стінок в овальних. Якщо матеріал викладений зі зміщенням, ніготь виглядає перекошеним навіть за правильної форми вільного краю.</li>
+<li><b>Довжина нігтьового ложа</b> — від кутикули до найглибшої точки лінії посмішки.</li>
+<li><b>Довжина нігтя</b> — від кутикули до кінця вільного краю.</li>
+<li><b>Довжина вільного краю</b> — від найглибшої точки лінії посмішки до кінця вільного краю.</li>
+<li><b>Ширина нігтьового ложа</b> — від однієї точки росту до іншої.</li>
+<li><b>Ширина вільного краю</b> — від однієї бічної паралелі до іншої.</li>
+<li><b>Торцева лінія</b> — кінець вільного краю.</li>
+<li><b>Бічні паралелі</b> — поздовжні бічні лінії нігтя. У квадрата вони паралельні між собою та центральній осі. Якщо ніготь скручується або паралелей немає, відсутні ділянки заповнюємо акригелем, полігелем чи гелем і доопилюємо натуральний ніготь з-під вільного краю. Не звужуйте бічні паралелі до центральної осі: це перерозподіляє навантаження і призводить до тріщин у зоні стресу, перепилу точок росту та бічного оніхолізису.</li>
+<li><b>Бічні вигини</b> — симетрично сходяться до крайньої точки центральної осі на вільному краї. Якщо вісь зміщується, форма починає «косити».</li>
+<li><b>Нижні бічні паралелі</b> — паралельні бічній осі пальця. Пилку ведемо на себе від точки росту, ніколи навпаки, щоб її не перепиляти. На мигдалі нижня паралель трохи піднята.</li>
+<li><b>Точки росту</b> — місце переходу нігтя з ложа у вільний край. Їх не можна зачіпати пилкою: перепил дає «сходинки», втрату паралелей і архітектури, оніхолізис.</li>
+<li><b>Поздовжня арка</b> — профіль нігтя збоку: вигнутий, плаский або «трамплін». Арка має починатися й закінчуватися в одній площині — зберігайте природну архітектуру або відновлюйте її базою чи гелем. Вона має бути плавною, без різких перепадів і провалів. Неправильна побудова дає «клюючий» ніготь, профіль-трамплін, зайву товщину й неправильний розподіл навантаження.</li>
+<li><b>Поперечна арка</b> — вигин від лівої до правої точки росту: пласка, вигнута, скручена. Впливає на жорсткість конструкції та її стійкість до навантаження, тому має бути симетричною, без перекручування і різких переходів.</li>
+<li><b>Стресова зона</b> — місце максимального навантаження; що довший ніготь, то вона більша. На неї має припадати найбільше матеріалу. <i>Лайфхак:</i> злегка натисніть на вільний край — частина нігтя, що побіліла, і є стресовою зоною.</li>
+<li><b>Апекс</b> — найвища точка архітектури. Його розташування залежить від довжини нігтя, форми, стану натуральної пластини, типу матеріалу і потрібної міцності. Апекс не повинен бути надмірно високим або зміщеним до вільного краю чи кутикули. Як правильно розмістити апекс — у розділі «Укріплення нігтів гелем».</li>
+</ol>
+
+<h3>Перевірка архітектури з трьох ракурсів</h3>
+<div class="tw"><table><tr><th>Ракурс</th><th>Що перевіряємо</th></tr>
+<tr><td><b>Зверху</b></td><td>Центральну вісь, симетрію, паралелі, форму.</td></tr>
+<tr><td><b>Збоку</b></td><td>Поздовжню арку, положення апексу, плавність профілю.</td></tr>
+<tr><td><b>З торця</b></td><td>Поперечну арку, симетрію та товщину.</td></tr>
+</table></div>
+<h3>Типові помилки в архітектурі</h3>
+<div class="tw"><table><tr><th>Помилка</th><th>Наслідок</th></tr>
+<tr><td>Надмірна товщина біля кутикули</td><td>Неакуратний вигляд, грубий перехід.</td></tr>
+<tr><td>Недостатнє укріплення зони стресу</td><td>Тріщини та поломки.</td></tr>
+<tr><td>Зміщений апекс</td><td>Неправильний розподіл навантаження.</td></tr>
+<tr><td>Перепил бічних паралелей</td><td>Послаблення конструкції.</td></tr>
+<tr><td>Занадто товстий торець</td><td>Важкий, неприродний вигляд.</td></tr>
+<tr><td>Перекручена поперечна арка</td><td>Асиметрія, неправильна форма.</td></tr>
+</table></div>
+<h3>Основні форми нігтів</h3>
+<figure><img src="png/forms.png" style="width:82%;max-height:none;border-radius:0"></figure>
+<h4>Квадрат</h4>
+<ul>
+<li><b>Гострий</b> — торець перпендикулярний центральній осі, бічні паралелі паралельні, кути гострі. Найменш зносостійка форма.</li>
+<li><b>М’який</b> — кути трохи заокруглені. Найпопулярніша форма.</li>
+</ul>
+<p><i>Складнощі:</i> важко опиляти геометрично правильну форму; сколи покриття на кутиках.</p>
+<h4>Овал</h4>
+<ul>
+<li><b>Овал</b> — анатомічна форма: у вільний край вписується коло.</li>
+<li><b>Звужений овал</b> — бічні стінки довші, ніж в овалу.</li>
+</ul>
+<p><i>Типові помилки:</i> форму звужують аж до мигдалю; опилюють несиметрично.</p>
+<h4>Мигдаль</h4>
+<ul>
+<li><b>М’який мигдаль</b> — витонченіший звужений овал.</li>
+<li><b>Гострий мигдаль.</b></li>
+</ul>
+<p>Обидва варіанти опилюємо лише на довгому вільному краї. <i>Складнощі:</i> потрібна довжина, складно досягти симетрії, ніготь треба зміцнювати, часто «зносять» ребра жорсткості.</p>
+<p><b>Помилки при опилі мигдалю:</b> асиметричні бічні вигини (сильний тиск на пилку); гострий мигдаль на короткому вільному краї; «клюючий» край через різке звуження; знесені ребра жорсткості; зазубрини на вільному краї.</p>
+<h4>Інші форми</h4>
+<ul>
+<li><b>Скво-овал</b> — поєднання квадрата й овалу: рівні паралельні бічні стінки та м’яко заокруглений вільний край. Практична форма, що підходить більшості клієнток.</li>
+<li><b>Стилет</b> — дуже загострений вільний край, сильне звуження від точок росту. Виконується лише на довгих нарощених або укріплених нігтях: гострий кінчик легко ламається.</li>
+<li><b>Балерина</b> — бічні стінки звужуються до вільного краю, а торець рівний, зрізаний. Потребує довжини й міцної архітектури.</li>
+</ul>
+
+<!-- ================= ДЕНЬ 3 ================= -->
+<h3>Як підібрати форму під клієнтку</h3>
+<ul>
+<li><b>Короткі або широкі пальці</b> — овал і мигдаль візуально подовжують пальці.</li>
+<li><b>Довгі тонкі пальці</b> — підходить майже будь-яка форма; м’який квадрат додає руці «вагу».</li>
+<li><b>Широка пластина</b> — овал або мигдаль звужують її; жорсткий квадрат, навпаки, розширює.</li>
+<li><b>Активна робота руками</b> — коротка довжина і м’які форми (овал, м’який квадрат), у яких немає гострих кутів, що чіпляються й ламаються.</li>
+</ul>
+<p>Обговорюйте форму до початку роботи і показуйте приклади — так ви уникнете ситуації, коли клієнтка чекала одне, а отримала інше.</p>
+<h3>Довжина</h3>
+<p>Для першого покриття краще обрати коротку або середню довжину: так клієнтка звикне до покриття, а ніготь отримає менше навантаження. Пам’ятайте: що довший вільний край, то більше навантаження на стресову зону і то важливіша правильна архітектура. Вільний край не повинен бути набагато довшим за нігтьове ложе.</p>
+<p>Наприкінці поверніть руку клієнтки нігтями до себе і перевірте: усі нігті однієї форми, довжина вирівняна, бічні лінії симетричні.</p>
+<div class="note"><div class="t">Порада</div>Зберіть у телефоні окрему папку з фото різних форм і довжин — ваших робіт або прикладів. Клієнтці набагато легше обрати, коли вона бачить результат, а не уявляє його за назвою.</div>
+<h3>Як зберегти форму до наступної корекції</h3>
+<p>Підкажіть клієнтці кілька простих правил: не використовувати нігті як інструмент — не відкривати ними банки й не віддирати наліпки; працювати з побутовою хімією в рукавичках; щодня наносити олійку на кутикулу. Якщо ніготь зламався чи з’явилася тріщина, краще одразу прийти на ремонт, ніж чекати планової корекції.</p>
+<div class="note" style="margin-top:8mm"><div class="t">Висновок</div>Правильна архітектура — це не лише краса, а й міцність покриття. Підбирайте форму й довжину під руки та спосіб життя клієнтки, контролюйте апекс, бічні паралелі й торець з трьох ракурсів — тоді нігті будуть гарними і не ламатимуться.</div>
+<div class="notep"><div class="nk">Після дня 2</div><div class="nh">Нотатки</div><div class="nl"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+<div class="notep p2"><div class="nl" style="margin-top:0"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+<div class="day"><div class="ph" style="top:-14mm"><img src="ph/day-lilac.jpg"></div><div class="dt"><div class="dn">03</div><div class="k">Впевнений старт · День 3</div><h1>Гель‑лак<br>і укріплення</h1><div class="line"></div><div class="st">Алгоритм роботи, кольорове покриття, укріплення гелем,<br>ремонт і контрольний список майстра</div></div></div>
+
+<div class="sh"><div class="sn">1</div><div class="sr"><div class="k">День 3</div><h2 id="salg">Алгоритм нанесення матеріалу</h2></div></div>
+<p>Правильне нанесення матеріалу складається з послідовних етапів. Кожен із них впливає на якість покриття, його міцність і тривалість носіння. Детально кожен етап розібраний в окремих розділах; тут — загальний порядок роботи.</p>
+<div class="flow v"><span>Механічна підготовка (опил)</span><i>↓</i><span>Хімічна підготовка: очищення, дегідратор, праймер за потреби</span><i>↓</i><span>База</span><i>↓</i><span>Укріплення / моделювання (за потреби)</span><i>↓</i><span>Кольорове покриття</span><i>↓</i><span>Топ</span></div>
+<h3>Етап 1. Механічна підготовка</h3>
+<p>Видаліть птеригій з нігтьової пластини й зніміть блиск з поверхні нігтя пилкою 240 грит або бафом. Після опилу ретельно видаліть пил щіточкою.</p>
+<div class="note"><div class="t">Важливо</div>Не тисніть сильно на пилку чи баф. Мета — не зменшити товщину нігтя, а отримати чисту, правильно підготовлену поверхню.</div>
+<h3>Етап 2. Хімічна підготовка</h3>
+<p>Очистіть ніготь клінсером, нанесіть дегідратор, а за потреби — праймер. Детально про кожен засіб — у розділі «Підготовка нігтя до покриття».</p>
+<h3>Етап 3. База</h3>
+<p>Нанесіть тонкий шар бази й ретельно розподіліть по нігтю. Не допускайте контакту зі шкірою, перевірте бокові зони й ділянку біля кутикули. Полімеризуйте за інструкцією виробника.</p>
+<h3>Етап 4. Укріплення / моделювання (за потреби)</h3>
+<p>Якщо ніготь треба укріпити або сформувати архітектуру, використовуйте моделювальний матеріал. Контролюйте кількість матеріалу, правильно сформуйте апекс, дайте достатню товщину в зоні навантаження, не перевантажуйте бокові сторони, не допускайте затікань і зберігайте центральну вісь. Перед полімеризацією перевірте плавність поздовжньої арки, симетрію поперечної та рівність поверхні.</p>
+<h3>Етап 5. Кольорове покриття</h3>
+<p>Гель-лак наносять тонкими рівномірними шарами, кожен шар полімеризують за рекомендаціями виробника.</p>
+<div class="note"><div class="t">Важливо</div>Єдиного часу полімеризації для всіх матеріалів не існує — орієнтуйтеся на інструкцію виробника. Не наносьте надто товсті шари, особливо високопігментованих продуктів.</div>
+<h3>Етап 6. Топ</h3>
+<p>Топ завершує покриття, захищає колір і дає потрібний ефект: глянцевий, матовий або декоративний. Після полімеризації топа з липким шаром зніміть його серветкою з клінсером.</p>
+<p>Наостанок нанесіть олійку на кутикулу й бокові валики та злегка вмасажуйте — шкіра виглядатиме доглянутою, а покриття — завершеним.</p>
+<div class="note" style="margin-top:6mm"><div class="t">Порада</div>Дотримуйтеся однакової послідовності на кожній процедурі, навіть коли поспішаєте. Пропущений або переставлений етап — найчастіша причина відшарувань і сколів, які з’являються вже за кілька днів.</div>
+<h3>Контроль якості покриття</h3>
+<div class="tw"><table><tr><th>Критерій</th><th>Правильний результат</th></tr>
+<tr><td><b>Поверхня</b></td><td>Рівна, без хвиль і провалів.</td></tr>
+<tr><td><b>Відблиск</b></td><td>Рівний, без спотворень.</td></tr>
+<tr><td><b>Кутикула</b></td><td>Чиста зона без затікань.</td></tr>
+<tr><td><b>Бокові сторони</b></td><td>Без надлишків матеріалу.</td></tr>
+<tr><td><b>Торець</b></td><td>Акуратний, без зайвої товщини.</td></tr>
+<tr><td><b>Архітектура</b></td><td>Відповідає довжині та формі.</td></tr>
+<tr><td><b>Колір</b></td><td>Рівномірний, без пропусків.</td></tr>
+<tr><td><b>Топ</b></td><td>Повністю покриває поверхню, без дефектів.</td></tr>
+</table></div>
+<h3>Чого не можна робити</h3>
+<ul class="stop">
+<li>допускати потрапляння матеріалу на шкіру;</li>
+<li>полімеризувати матеріал, що затік на шкіру;</li>
+<li>наносити надто товсті шари;</li>
+<li>працювати з пошкодженою або несправною лампою;</li>
+<li>ігнорувати інструкції виробника;</li>
+<li>перекривати матеріалом ознаки можливих патологічних змін нігтя;</li>
+<li>продовжувати процедуру, якщо клієнт відчуває біль або сильне печіння.</li>
+</ul>
+
+<div class="note" style="margin-top:8mm"><div class="t">Висновок</div>Якісне покриття складається з правильної послідовності: механічна і хімічна підготовка, база, за потреби укріплення, колір і топ. Тонкі шари, повна полімеризація кожного з них і жодних затікань на шкіру — основа того, що покриття триматиметься весь термін носіння. Перевіряйте результат за таблицею контролю якості після кожної процедури: так ви швидше помітите свої помилки й виправите їх.</div>
+<div class="sh pb"><div class="sn">2</div><div class="sr"><div class="k">День 3</div><h2 id="s31">Покриття кольоровим гель‑лаком</h2></div></div>
+<p>На якість кольорового покриття впливають:</p>
+<ol><li>наскільки добре розкрита проксимальна пазуха під час манікюру;</li><li>якість зрізу;</li><li>вирівнювання базою або гелем і правильна архітектура.</li></ol>
+<h3>Глибина покриття</h3>
+<ul>
+<li><b>Встик</b> — якщо «кишені» під проксимальним валиком немає або вона дуже мала й вузька.</li>
+<li><b>Під кутикулу</b> — якщо «кишеня» добре розкрита, без склейок і залишків шкіри.</li>
+</ul>
+<h3>Покриття гель-лаком покроково</h3>
+<figure><img src="png/gelsteps.png" style="width:92%;max-height:none;border-radius:0"></figure>
+<h3>Техніка нанесення з тонким пензликом</h3>
+<ol>
+<li>Набираємо з флакона невелику краплю кольору й фарбуємо центральну частину нігтя.</li>
+<li>Зафарбовуємо бічні стінки з невеликим відступом від країв.</li>
+<li>Змочуємо тонкий пензлик у кольорі й, починаючи від лівого синуса, прокрашуємо зону вздовж кутикули на половину ворсу.</li>
+<li>Пензлем із флакона рівномірно розподіляємо колір по нігтю.</li>
+<li>Сушимо.</li>
+<li>Другий шар: невелику краплю кольору підштовхувальним рухом ведемо до кутикули й розтягуємо по нігтю.</li>
+<li>Фарбуючи бічні стінки, відтягуємо бічні валики від нігтя; біля кутикули — відтягуємо пальцем проксимальний валик.</li>
+</ol>
+<figure class="dgrid t3" style="width:90%"><div><img src="png/col1.jpg" style="aspect-ratio:4/5"></div><div><img src="png/col2.jpg" style="aspect-ratio:4/5"></div><div><img src="png/col3.jpg" style="aspect-ratio:4/5"></div></figure>
+<h3>Пастельні відтінки</h3>
+<p>Пастель підкреслює всі нерівності, тому для гарного результату потрібні:</p>
+<ol>
+<li>Ідеальне вирівнювання базою, в ідеалі схожого відтінку. Наприклад, під світло-блакитний чи жовтий краще вирівняти молочною базою, ніж прозорою.</li>
+<li>Чистий манікюр.</li>
+<li>Потужна лампа.</li>
+<li>Тонкі шари: товстий шар пігментованого гель-лаку не просохне.</li>
+<li>М’який пензлик: жорсткий залишає борозни.</li>
+<li>Робота без натиску на матеріал.</li>
+</ol>
+<div class="note"><div class="t">Лайфхак</div>Під пастельні відтінки наносьте молочну базу або гель. Вони приховують природний колір і нерівності пластини, тож пастель ляже рівно й чисто.</div>
+<h3>Темні та насичені відтінки</h3>
+<p>Темні кольори не пробачають затікань і нерівної лінії біля кутикули: будь-яка помилка помітна одразу. Прокрашуйте зону біля кутикули тонким пензликом особливо ретельно й перевіряйте бічні стінки перед кожною сушкою. Насичені пігменти гірше пропускають світло, тому наносьте їх найтоншими шарами.</p>
+<h3>Гель-лаки з шимером і блискітками</h3>
+<p>Перед роботою добре перемішайте флакон: частинки шимеру й блискіток осідають на дно. Розподіляйте колір рівномірно, щоб блискітки не збивалися біля кутикули чи на вільному краї.</p>
+<h3>Якщо колір затік</h3>
+<p>Затікання на шкіру чи бічний валик прибирайте до сушки — апельсиновою паличкою або чистим тонким пензликом. Після полімеризації матеріал на шкірі вже не прибрати акуратно, а покриття в цьому місці швидко відшарується.</p>
+<h3>Чому колір морщиться в лампі?</h3>
+<ul class="two"><li>Занадто товстий шар кольору.</li><li>Перервана полімеризація.</li><li>Недостатній час сушіння.</li><li>Лампа втратила потужність.</li></ul>
+
+<div class="note" style="margin-top:8mm"><div class="t">Висновок</div>Рівний колір — результат якісної бази, тонких шарів і правильної роботи пензликом. Краще два тонкі шари, ніж один товстий: так покриття не зморщиться в лампі й не відшаровуватиметься.</div>
+<div class="sh pb"><div class="sn">3</div><div class="sr"><div class="k">День 3</div><h2 id="s32">Укріплення нігтів гелем</h2></div></div>
+<p>Тверді гелі використовують і для моделювання, і для зміцнення натуральних нігтів. Гелем можна трохи «донарощувати» довжину й відновлювати архітектуру.</p>
+<div class="note"><div class="t">Важливо</div>Гель і жорстка база — не одне й те саме. Гель не має адгезії до нігтя, тому під нього завжди потрібна тонка підкладка з м’якої бази. Без підкладки гель даватиме сколи.</div>
+<p>Види гелів — рідкі, білдер-гелі, гелі-желе, камуфлюючі, полігелі й акригелі — зібрані в таблиці в розділі «Види матеріалів для манікюру».</p>
+<h3>Архітектура і апекс</h3>
+<p>Архітектура нігтя — це поздовжня й поперечна арки разом. Її вибудовують, щоб зміцнити стресову зону.</p>
+<p><b>Апекс</b> — найвища точка, де лежить найбільше матеріалу. Розміщуємо його приблизно по центру власної нігтьової пластини клієнта, над стресовою зоною, незалежно від довжини вільного краю. Якщо на довгих нігтях поставити апекс посередині всієї довжини, то з відростанням він зміститься до вільного краю, навантаження зросте — і з’являться тріщини та поломки.</p>
+<h3>Як наносимо гель</h3>
+<ul>
+<li>Гель не наносимо встик до кутикули — відступаємо приблизно 0,5 мм.</li>
+<li>Щоб створити правильну архітектуру, гель зазвичай опилюють. Опил — лише після повної полімеризації та зняття липкого шару.</li>
+</ul>
+<h3>Чому база чи гель печуть у лампі?</h3>
+<p>Під час полімеризації матеріал переходить із рідкого стану в твердий: молекули вишиковуються в щільну структуру і виділяють енергію — тепло. Це називається екзотермічною реакцією.</p>
+<p><b>Що посилює печіння:</b></p>
+<ol class="two">
+<li>товстий шар бази чи гелю;</li>
+<li>тонкий ніготь;</li>
+<li>потужна лампа — полімеризація йде швидше й тепла більше;</li>
+<li>багато фотоініціаторів у матеріалі;</li>
+<li>низький больовий поріг клієнта;</li>
+<li>жіночий цикл та індивідуальна чутливість.</li>
+</ol>
+<div class="note"><div class="t">Що робити</div>Якщо пече — дістаньте руку з лампи й переверніть долонею вгору на кілька секунд, доки печіння не мине.</div>
+
+<h3>Як зменшити печіння</h3>
+<ul>
+<li>наносьте гель тонкими шарами;</li>
+<li>якщо лампа має режим низької потужності, використовуйте його для першого шару;</li>
+<li>попередьте клієнтку: легке тепло — нормально, а сильне печіння — привід дістати руку з лампи.</li>
+</ul>
+<div class="note" style="margin-top:8mm"><div class="t">Висновок</div>Гель укріплює натуральний ніготь і дає змогу вибудувати правильну архітектуру. Працюйте тонкими шарами, стежте за відчуттями клієнтки й опилюйте гель лише після повної полімеризації.</div>
+<div class="sh pb"><div class="sn">4</div><div class="sr"><div class="k">День 3</div><h2 id="s33">Тріщини, сколи і дрібний ремонт</h2></div></div>
+<p>Тут зібрано головні причини, про які йшлося в попередніх розділах, щоб вам було зручно перевіряти себе.</p>
+<h3>Чому з’являються тріщини</h3>
+<ul>
+<li>Неправильна архітектура: апекс зміщений до вільного краю або стресова зона недостатньо укріплена.</li>
+<li>Перепилені бічні стінки або точки росту.</li>
+<li>Бічні паралелі звужені до центральної осі.</li>
+<li>Довжина не відповідає пропорціям нігтьового ложа.</li>
+</ul>
+<h3>Чому з’являються сколи і відшарування</h3>
+<ul>
+<li>Погано підготовлена пластина: залишився ліпідний шар, не було очищення чи дегідратації.</li>
+<li>Пошкоджено верхній (дорсальний) шар нігтя — зчеплення в глибших шарах слабке.</li>
+<li>Гель нанесено без підкладки з бази.</li>
+<li>Матеріал потрапив на шкіру або недополімеризований (слабка чи несправна лампа).</li>
+<li>Гострі кути квадратної форми.</li>
+</ul>
+<h3>Відновлення форми</h3>
+<p>Під відновленням (реставрацією) форми ми маємо на увазі відновлення форми власного нігтя клієнта, порушеної через механічні пошкодження чи природні особливості росту. Для цього використовуємо тверді матеріали: звичайний білдер-гель, а в складних випадках — полігель або гель-желе.</p>
+
+<div class="sh pb"><div class="sn">5</div><div class="sr"><div class="k">День 3</div><h2 id="schk">Контрольний список майстра</h2></div></div>
+<p>Перед завершенням процедури перевірте кожен ніготь.</p>
+<div class="tw"><table class="chk ck"><tr><th>Перевірка</th><th>Так</th></tr>
+<tr><td>Немає затікань матеріалу на шкіру</td><td></td></tr>
+<tr><td>Кутикула оброблена чисто й без травм</td><td></td></tr>
+<tr><td>Бокові сторони симетричні</td><td></td></tr>
+<tr><td>Центральна вісь правильна</td><td></td></tr>
+<tr><td>Архітектура відповідає довжині нігтя</td><td></td></tr>
+<tr><td>Апекс розташований правильно</td><td></td></tr>
+<tr><td>Поверхня рівна</td><td></td></tr>
+<tr><td>Немає надмірної товщини</td><td></td></tr>
+<tr><td>Торець акуратний</td><td></td></tr>
+<tr><td>Колір нанесений рівномірно</td><td></td></tr>
+<tr><td>Топ покриває всю поверхню</td><td></td></tr>
+<tr><td>Немає гострих країв і задирок</td><td></td></tr>
+</table></div>
+<div class="note"><div class="t">Пам’ятайте</div>Якісний манікюр — це не лише красиве покриття. Це поєднання правильної підготовки, розуміння анатомії, грамотного вибору матеріалів, побудови архітектури та безпечної техніки роботи. Майстер має не просто повторювати рухи, а розуміти, що він робить, навіщо і який результат повинен отримати.</div>
+
+<!-- ================= ПІСЛЯ КУРСУ ================= -->
+<h3>Як працювати з цим списком</h3>
+<p>Перевіряйте роботу при гарному світлі та під різними кутами: зверху, збоку і з торця. Фотографуйте кожну роботу і через кілька днів подивіться на фото ще раз — свіжим поглядом помилки видно краще. Записуйте, що не вийшло, і на наступній процедурі звертайте увагу саме на цей пункт.</p>
+<div class="notep"><div class="nk">Після дня 3</div><div class="nh">Нотатки</div><div class="nl"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+<div class="notep p2"><div class="nl" style="margin-top:0"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+<div class="day"><div class="ph" style="top:-4mm"><img src="ph/day-teal2.jpg"></div><div class="dt"><div class="dn">04</div><div class="k">Впевнений старт</div><h1>Після<br>курсу</h1><div class="line"></div><div class="st">Що купити для старту, як фотографувати<br>роботи та де шукати перших клієнтів</div></div></div>
+
+<div class="sh"><div class="sn">1</div><div class="sr"><div class="k">Після курсу</div><h2 id="s41">Що потрібно для старту</h2></div></div>
+<h3>Меблі та техніка</h3>
+<ul class="check two">
+<li>Робочий стіл майстра</li><li>Стілець майстра з регулюванням висоти</li><li>Стілець для клієнта</li><li>Підлокітник для клієнта</li><li>Настільна лампа</li><li>UV/LED-лампа</li><li>Апарат для манікюру (фрезер)</li><li>Настільний пилосос</li><li>Сухожарова шафа</li><li>Контейнер для дезінфекції</li><li>Ультразвукова мийка</li></ul>
+<h3>Набір інструментів на 1 клієнта</h3>
+<ul class="check two"><li>Ножиці</li><li>Кусачки</li><li>Пушер</li><li>Твердосплавна фреза для зняття</li><li>Фреза «полум’я» для манікюру</li></ul>
+<div class="note"><div class="t">Скільки наборів</div>Стільки, скільки клієнтів у вас за день, плюс ще один — на ранок наступного дня.</div>
+<h3>Одноразові матеріали</h3>
+<ul class="check two"><li>Пилки або змінні файли</li><li>Апельсинові палички</li><li>Безворсові серветки</li><li>Вологі серветки</li><li>Щітка для пилу</li><li>Рукавички</li><li>Маска</li><li>Шапочка</li><li>Фартух</li></ul>
+<h3>Рідини</h3>
+<ul class="check two"><li>Антисептик для рук</li><li>Концентрат для дезінфекції інструментів</li><li>Розчин для дезінфекції фрез</li><li>Клінсер</li><li>Дегідратор</li><li>Праймер</li></ul>
+<h3>Пензлики</h3>
+<ul class="check"><li>Для гелю — «пелюстка»</li><li>Тонкий пензлик для прокрашування під кутикулою, френча і дизайнів</li></ul>
+<h3>Бази</h3>
+<ul class="check">
+<li>Прозора кислотна або середньокислотна база для ґрунтування</li>
+<li>Молочна, не сильно пігментована</li>
+<li>Рожеві — кілька відтінків</li>
+<li>Беж/нюд — кілька відтінків (також як основа під френч)</li>
+<li>З поталлю, блискітками, світловідбивні</li></ul>
+<h3>Гелі</h3>
+<ul class="check">
+<li>Молочний рідкий або середньої густоти, середньої пігментації</li>
+<li>Гель-желе молочний або прозорий</li>
+<li>Полігель молочний або прозорий (у тюбику)</li>
+<li>Нюдовий гель (краще білдер) світло-бежевого або світло-рожевого відтінку</li></ul>
+<h3>Кольорові гель-лаки</h3>
+<ul class="check two">
+<li>Червоні: яскравий, класичний, бордовий</li><li>Білий щільний (підходить для френча)</li><li>Чорний</li><li>Світло-рожевий</li><li>Світлий беж</li><li>Брудно-оливковий</li><li>Брудно-синій</li><li>Світловідбивний срібний</li><li>Яскраві трендові: трав’яний зелений, синій «як ізострічка»</li><li>Фуксія, малиновий, ягідний</li><li>На холодний сезон: глибокий синій, коричневий, хакі</li><li>На теплий сезон: неоновий рожевий, помаранчевий, салатовий</li></ul>
+<div class="note"><div class="t">Порада</div>Враховуйте сезон. Починаєте влітку — беріть ніжні рожеві, м’ятні, лілові бази й неонові відтінки, а бордо й коричневі поки відкладіть. Узимку — більше кольорів із блискітками, поталлю, світловідбивних. У холодну пору клієнти обирають приглушені, «брудні» кольори, у теплу — чисті й яскраві.</div>
+<h3>Топи</h3>
+<ul class="check two"><li>Глянцевий топ без липкого шару і без UV-фільтра</li><li>Глянцевий топ з липким шаром і з UV-фільтром</li><li>Матовий топ</li><li>Топ із дрібним шимером</li></ul>
+<p>Згодом за бажанням: світловідбивний топ (гарно на темних кольорах), топ з ефектом «перепелиного яйця», ice cream топ та інші топи з дизайнами.</p>
+<h3>Для дизайнів</h3>
+<ul class="check two"><li>Стемпінг: пластини, штамп, скребок, лаки чорний і білий</li><li>Слайдер-дизайни</li><li>Жата поталь золото і срібло</li><li>Блискітки</li><li>Втирки</li><li>Гелі для об’ємних дизайнів («бетон»)</li></ul>
+
+<h3>Як не витратити зайвого</h3>
+<p>Не намагайтеся купити все одразу. Почніть із базового набору одного виробника — так ви уникнете проблем із сумісністю й зрозумієте, які матеріали вам зручні. Колекцію кольорів збирайте поступово, орієнтуючись на запити клієнтів.</p>
+<h3>Порядок покупок</h3>
+<ol>
+<li>Техніка: лампа, фрезер, пилосос, сухожар.</li>
+<li>Інструменти, фрези, засоби дезінфекції та крафт-пакети.</li>
+<li>Засоби підготовки: клінсер, дегідратор, праймер.</li>
+<li>База, топ і кілька найпопулярніших кольорів.</li>
+<li>Матеріали для дизайнів — коли з’являться постійні клієнти.</li>
+</ol>
+<p>Не економте на лампі та фрезері: від них залежать якість і безпека роботи. Перед покупкою почитайте відгуки майстрів і перевірте гарантію.</p>
+<div class="note" style="margin-top:8mm"><div class="t">Порада</div>Записуйте всі витрати й рахуйте, скільки матеріалу йде на одну клієнтку. Так ви швидко зрозумієте собівартість процедури й зможете правильно сформувати ціну.</div>
+<div class="sh pb"><div class="sn">2</div><div class="sr"><div class="k">Після курсу</div><h2 id="s42">Як фотографувати роботи</h2></div></div>
+<p>Фото — ваше портфоліо і перше, що бачить майбутній клієнт. Людина ще не знає, як ви працюєте, але вже бачить, як виглядає ваш манікюр. Гарні фото можна робити на звичайний телефон — головне світло, чистота і кілька простих правил.</p>
+<h3>Схема: де поставити руку і телефон</h3>
+<figure><svg viewBox="0 0 520 250" width="100%" style="max-height:62mm" font-family="Montserrat" font-size="11">
+<rect x="10" y="20" width="22" height="200" fill="#2b2a29" stroke="#CDAE78" stroke-width="2"/>
+<text x="21" y="240" text-anchor="middle" fill="#C9A96E" font-weight="700">вікно</text>
+<g stroke="#E3C98E" stroke-width="2" stroke-dasharray="5 5"><line x1="36" y1="60" x2="250" y2="110"/><line x1="36" y1="120" x2="250" y2="125"/><line x1="36" y1="180" x2="250" y2="140"/></g>
+<text x="120" y="70" fill="#C9A96E" transform="rotate(13 120 70)">м’яке денне світло</text>
+<rect x="200" y="160" width="300" height="60" rx="6" fill="#2b2a29"/><text x="350" y="200" text-anchor="middle" fill="#C9A96E">однотонний фон / стіл</text>
+<ellipse cx="270" cy="128" rx="38" ry="22" fill="#E9C7AE" stroke="#C49A7A"/><text x="270" y="132" text-anchor="middle" fill="#5a3d2a" font-weight="700">рука</text>
+<rect x="400" y="80" width="38" height="70" rx="7" fill="#ECE8E1"/><circle cx="410" cy="92" r="4" fill="#666"/>
+<text x="419" y="70" text-anchor="middle" fill="#ECE8E1" font-weight="700">телефон</text>
+<line x1="398" y1="115" x2="315" y2="125" stroke="#ECE8E1" stroke-width="1.5" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#ECE8E1"/></marker></defs>
+<text x="355" y="240" text-anchor="middle" fill="#a59a8c" font-style="italic">світло падає збоку, телефон — навпроти руки, без тіні від вас</text>
+</svg></figure>
+<h3>Схема ракурсів</h3>
+<figure><svg viewBox="0 0 520 170" width="100%" style="max-height:46mm" font-family="Montserrat" font-size="11">
+<g fill="#E9C7AE" stroke="#C49A7A">
+<rect x="20" y="20" width="150" height="110" rx="8" fill="#2b2a29" stroke="#CDAE78"/>
+<g transform="translate(40,48)"><rect x="0" y="22" width="16" height="44" rx="8"/><rect x="22" y="8" width="16" height="58" rx="8"/><rect x="44" y="0" width="16" height="66" rx="8"/><rect x="66" y="8" width="16" height="58" rx="8"/><rect x="88" y="26" width="16" height="40" rx="8"/></g>
+<rect x="185" y="20" width="150" height="110" rx="8" fill="#2b2a29" stroke="#CDAE78"/>
+<rect x="232" y="36" width="56" height="80" rx="26"/><rect x="242" y="44" width="36" height="46" rx="16" fill="#B33A4A" stroke="#8a2533"/>
+<rect x="350" y="20" width="150" height="110" rx="8" fill="#2b2a29" stroke="#CDAE78"/>
+<path d="M370 95 Q420 60 480 72 L482 84 Q425 78 372 108z"/><path d="M420 70 Q450 58 482 70" fill="none" stroke="#B33A4A" stroke-width="5"/>
+</g>
+<g text-anchor="middle" fill="#ECE8E1" font-weight="700"><text x="95" y="150">Загальний план</text><text x="260" y="150">Крупний план</text><text x="425" y="150">Профіль збоку</text></g>
+<g text-anchor="middle" fill="#a59a8c" font-size="9.5"><text x="95" y="165">форма й довжина</text><text x="260" y="165">чистота й покриття</text><text x="425" y="165">архітектура</text></g>
+</svg></figure>
+<h3>5 кроків до гарного фото</h3>
+<div class="tw"><table><tr><th style="width:30pt">№</th><th>Крок</th><th>Що зробити</th></tr>
+<tr><td><b>1</b></td><td><b>Підготовка рук</b></td><td>Приберіть пил щіточкою, нанесіть олійку на кутикулу і трохи крему на руки. Шкіра має виглядати доглянутою, без пилу й залишків матеріалу.</td></tr>
+<tr><td><b>2</b></td><td><b>Світло</b></td><td>Денне світло біля вікна без прямого сонця. Увечері — лампа з холодним білим світлом 6500 K. Не знімайте під жовтою люстрою: колір спотвориться.</td></tr>
+<tr><td><b>3</b></td><td><b>Фон</b></td><td>Однотонний і спокійний: тканина, папір, рукав одягу. Приберіть зі столу все зайве — пилки, серветки, флакони.</td></tr>
+<tr><td><b>4</b></td><td><b>Ракурси</b></td><td>Зробіть кілька кадрів з різних боків (дивіться схему нижче). Протріть камеру перед зйомкою і фокусуйтеся на нігтях, а не на фоні.</td></tr>
+<tr><td><b>5</b></td><td><b>Обробка</b></td><td>Мінімальна: трохи яскравості й різкості. Без сильних фільтрів — клієнт має бачити справжній відтінок.</td></tr></table></div>
+<h3>Типові помилки на фото</h3>
+<ul class="two"><li>Жовте або тьмяне світло — колір спотворюється</li><li>Пил і залишки матеріалу на шкірі</li><li>Суха кутикула без олійки</li><li>Тінь від телефону чи руки</li><li>Фокус на фоні, а не на нігтях</li><li>Захаращений стіл у кадрі</li><li>Сильні фільтри й «розмиття» шкіри</li><li>Знято лише один ракурс</li></ul>
+<div class="note"><div class="t">Порада</div>Знімайте кожну роботу, навіть першу. Через кілька місяців ви порівняєте фото і побачите свій прогрес — а клієнти побачать, що ви ростете.</div>
+
+<h3>Відео</h3>
+<p>Коротке відео на 5–10 секунд показує блиск і колір краще за фото: повільно поверніть руку під світлом, щоб було видно відблиск і рівність покриття. Такі ролики добре підходять для Reels і Stories.</p>
+<div class="sh pb"><div class="sn">3</div><div class="sr"><div class="k">Після курсу</div><h2 id="s43">Де шукати перших клієнтів</h2></div></div>
+<p>Перші клієнти не приходять самі — але й не потрібна велика реклама. Найкраще працює просте правило: <b>показуйте свої роботи регулярно і робіть так, щоб клієнтам хотілося повернутися.</b></p>
+<h3>Схема: шлях від моделі до постійного клієнта</h3>
+<figure style="margin:4pt 0 6pt"><svg viewBox="0 0 520 230" width="100%" style="max-height:30mm" font-family="Montserrat" font-size="14">
+<g font-weight="700" text-anchor="middle">
+<path d="M20 10 H500 L470 58 H50z" fill="#CDAE78"/><text x="260" y="39" fill="#fff">Знайомі, друзі, моделі на практику</text>
+<path d="M54 64 H466 L436 112 H84z" fill="#D7BD8E"/><text x="260" y="93" fill="#fff">Instagram: роботи, сторіс, прайс</text>
+<path d="M88 118 H432 L402 166 H118z" fill="#E1CCA6"/><text x="260" y="147" fill="#5a4426">Відгуки і рекомендації</text>
+<path d="M122 172 H398 L368 220 H152z" fill="#2b2a29" stroke="#CDAE78"/><text x="260" y="201" fill="#C9A96E">Постійні клієнти 🤍</text>
+</g></svg></figure>
+<h3>Що робити на кожному етапі</h3>
+<ol class="free">
+<li><b>Знайомі та моделі.</b> Запропонуйте манікюр подругам, родичам, колегам — за символічну ціну або за вартість матеріалів. Це практика, перші фото й перші відгуки. Попросіть дозволу опублікувати роботу.</li>
+<li><b>Instagram.</b> Оформіть профіль: зрозуміле ім’я, місто й район, послуги, прайс і як записатися. Публікуйте роботи регулярно, навіть по одній на тиждень. У сторіс показуйте процес, вільні віконця, задоволених клієнток.</li>
+<li><b>Відгуки й рекомендації.</b> Після процедури попросіть клієнтку написати кілька слів або надіслати фото манікюру через тиждень. Збережіть відгуки в актуальному. Можна запропонувати невеликий бонус за приведену подругу.</li>
+<li><b>Постійні клієнти.</b> Одразу після процедури пропонуйте записатися на наступну корекцію. Нагадуйте про запис за день. Запам’ятовуйте побажання клієнтки — це цінують найбільше.</li>
+</ol>
+<div class="note"><div class="t">Головне</div>Чистий кабінет, стерильні інструменти, пунктуальність і приємне спілкування — саме за цим клієнти повертаються і приводять подруг. Якісна робота — найкраща реклама.</div>
+<h3>Чек-лист перших тижнів після курсу</h3>
+<ul class="check two">
+<li>Облаштувати робоче місце</li><li>Докупити матеріали за списком</li><li>Знайти 5–10 моделей</li><li>Зробити фото кожної роботи</li><li>Оформити профіль в Instagram</li><li>Скласти прайс і опублікувати роботи</li></ul>
+
+<!-- НОТАТКИ -->
+<div class="sh" style="margin-top:26pt"><div class="sr"><div class="k">Для ваших записів</div><h2>Нотатки</h2></div></div>
+<div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+<div class="lines pb" style="padding-top:2pt"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+</body></html>
