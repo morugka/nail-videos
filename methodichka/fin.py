@@ -34,19 +34,25 @@ for k,t in TOC:
     if t is None:continue
     for i in range(start,len(d)):
         if norm(t) in norm(d[i].get_text()):
-            pages[k]=i+2;start=i;break
+            pages[k]=i+3;start=i;break
 for i in range(len(d)-1,3,-1):
-    if 'нотатки' in norm(d[i].get_text()):pages['notes']=i+2;break
+    if 'нотатки' in norm(d[i].get_text()):pages['notes']=i+3;break
 print(pages)
 d=render(pages)
 cov=fitz.open('cover.pdf')
-out=fitz.open();out.insert_pdf(cov,from_page=0,to_page=0);out.insert_pdf(d);out.insert_pdf(cov,from_page=1,to_page=1)
+out=fitz.open();out.insert_pdf(cov,from_page=0,to_page=0)
+W,H=d[0].rect.width,d[0].rect.height
+out.new_page(width=W,height=H);blank={1}
+out.insert_pdf(d)
+if (len(out)+1)%2:out.new_page(width=W,height=H);blank.add(len(out)-1)
+out.insert_pdf(cov,from_page=1,to_page=1)
 cream=(244/255,239/255,232/255);gold=(201/255,169/255,110/255);lab=(201/255,169/255,110/255)
 n=len(out)
 for i in range(1,n-1):
     p=out[i];r=p.rect
     txt=p.get_text()
     p.insert_image(r,filename='bg.jpg',overlay=False)
+    if i in blank:continue
     isday='впевненийстарт' in norm(txt[:120]).replace(' ','') and len(txt)<400
     if isday:continue
     p.insert_font(fontname='M6',fontfile='font/m600.ttf')
