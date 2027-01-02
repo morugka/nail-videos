@@ -4,6 +4,8 @@ export type ButScene = {
   id: string;
   collage: string; // ready 1080×1920 collage
   darkPhotos?: boolean; // shot on black: needs almost no extra shading under the text
+  // moves the two parts of the text off people's faces; distance from the top in pixels
+  split?: { done: number; but: number };
   done: string;
   but: string; // without «Але», which is painted separately
 };
@@ -21,6 +23,13 @@ export const BUT_SCENES: ButScene[] = [
     darkPhotos: true,
     done: "Посіла перше місце на чемпіонаті з\u00a0нігтьового сервісу",
     but: "знецінила власну перемогу.",
+  },
+  {
+    id: "06",
+    collage: "photos/06/collage.webp",
+    split: { done: 660, but: 1270 },
+    done: "Гучно, шумно та\u00a0весело відсвяткувала 40\u2011річчя в\u00a0рок\u2011стилі",
+    but: "вечірка закінчилася викликом швидкої.",
   },
   {
     id: "07",

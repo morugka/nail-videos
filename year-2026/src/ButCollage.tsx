@@ -1,62 +1,44 @@
-import { loadFont } from "@remotion/fonts";
 import {
   AbsoluteFill,
-  Easing,
   Img,
-  interpolate,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { GOLD, GoldDivider, IVORY, ramp, SERIF } from "./brand";
 import { ButScene, doneFrames } from "./content";
-import { Lacquer, LacquerDefs } from "./Lacquer";
 
-const SANS = "Sofia Sans Extra Condensed";
-loadFont({
-  family: SANS,
-  url: staticFile("fonts/SofiaSansExtraCondensed.ttf"),
-  weight: "1 1000",
+const shade = (alpha: number) => `rgba(0,0,0,${alpha})`;
+const SHADOW = "0 2px 5px rgba(0,0,0,0.9), 0 0 30px rgba(0,0,0,0.8)";
+
+const at = (top?: number): React.CSSProperties => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  ...(top === undefined
+    ? {}
+    : { position: "absolute", top, left: 76, right: 76 }),
 });
-loadFont({
-  family: "Caveat",
-  url: staticFile("fonts/Caveat.ttf"),
-  weight: "400 700",
-});
 
-const ramp = (
-  frame: number,
-  from: number,
-  length: number,
-  easing = Easing.bezier(0.22, 1, 0.36, 1),
-) =>
-  interpolate(frame, [from, from + length], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing,
-  });
-
-// The collage is in colour until «Але» drains it
+// The collage is in colour until «Але», then it quietly fades to black and white
 export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const turn = doneFrames(scene);
-  const drain = ramp(frame, turn, 9);
-  const since = frame - turn;
-  const kick = since >= 0 ? Math.exp(-since / 4) * Math.cos(since * 1.4) : 0;
-  const drift = frame / durationInFrames;
-  const done = ramp(frame, 6, 16);
-  const rest = ramp(frame, turn + 12, 12);
+  const drain = ramp(frame, turn, 18);
+  const done = ramp(frame, 5, 16);
+  const but = ramp(frame, turn + 4, 16);
+  const rest = ramp(frame, turn + 14, 16);
+  const { split, darkPhotos } = scene;
 
   return (
     <AbsoluteFill
       lang="uk"
-      style={{ backgroundColor: "#0b0a0c", overflow: "hidden" }}
+      style={{ backgroundColor: "black", overflow: "hidden" }}
     >
-      <LacquerDefs />
       <AbsoluteFill
         style={{
-          transform: `scale(${1 + kick * 0.025})`,
-          filter: `grayscale(${drain}) contrast(${1 + drain * 0.1}) brightness(${1 - drain * (scene.darkPhotos ? 0 : 0.2)})`,
+          filter: `grayscale(${drain}) brightness(${1 - drain * (darkPhotos ? 0 : 0.15)})`,
         }}
       >
         <Img
@@ -65,71 +47,84 @@ export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            transform: `scale(${1 + drift * 0.03})`,
+            transform: `scale(${1 + (frame / durationInFrames) * 0.03})`,
           }}
         />
       </AbsoluteFill>
       <AbsoluteFill
         style={{
           // light while the photos are in colour, darker once «Але» arrives
-          opacity: scene.darkPhotos ? 0.2 + drain * 0.2 : 0.42 + drain * 0.5,
-          background:
-            "linear-gradient(0deg, rgba(11,10,12,0.8) 15%, rgba(11,10,12,0.8) 38%, rgba(11,10,12,0) 58%)",
+          opacity: darkPhotos ? 0.45 + drain * 0.15 : 0.66 + drain * 0.26,
+          background: split
+            ? `linear-gradient(180deg, ${shade(0)} ${split.done - 150}px, ${shade(0.8)} ${split.done + 20}px, ${shade(0.8)} ${split.done + 280}px, ${shade(0)} ${split.done + 420}px, ${shade(0)} ${split.but - 90}px, ${shade(0.85 * drain)} ${split.but + 90}px, ${shade(0.85 * drain)} 1920px)`
+            : `linear-gradient(0deg, ${shade(0.85)} 15%, ${shade(0.8)} 40%, ${shade(0)} 58%)`,
         }}
       />
-      {/* Instagram's own buttons cover the bottom and the right edge */}
+      {/* Instagram's own buttons cover the bottom of the frame */}
       <AbsoluteFill
         style={{
           justifyContent: "flex-end",
-          paddingBottom: 330,
-          paddingLeft: 84,
-          paddingRight: 130,
-          fontFamily: SANS,
-          // the default letter shapes are Bulgarian; ss01 gives the ones used in Ukrainian
-          fontFeatureSettings: '"ss01"',
-          color: "white",
+          padding: "0 76px 340px",
+          fontFamily: SERIF,
+          color: IVORY,
+          textAlign: "center",
+          textWrap: "balance",
+          textShadow: SHADOW,
         }}
       >
-        <div
-          style={{
-            fontWeight: 800,
-            textShadow: "0 2px 6px rgba(0,0,0,0.7), 0 0 36px rgba(0,0,0,0.75)",
-            fontSize: 118,
-            lineHeight: 1,
-            textWrap: "balance",
-            opacity: done,
-            transform: `translateY(${(1 - done) * 36}px)`,
-          }}
-        >
-          {scene.done}
+        <div style={at(split?.done)}>
+          <div
+            style={{
+              fontWeight: 600,
+              fontSize: scene.done.length > 45 ? 64 : 76,
+              lineHeight: 1.1,
+              letterSpacing: 3,
+              fontVariantNumeric: "lining-nums",
+              textTransform: "uppercase",
+              opacity: done,
+              transform: `translateY(${(1 - done) * 30}px)`,
+            }}
+          >
+            {scene.done}
+          </div>
         </div>
-        <div
-          style={{
-            marginTop: 6,
-            transform: "rotate(-4deg)",
-            transformOrigin: "left",
-          }}
-        >
-          <Lacquer
-            text="Але"
-            progress={ramp(frame, turn + 1, 13, Easing.linear)}
-            size={240}
-          />
-        </div>
-        <div
-          style={{
-            fontWeight: 600,
-            textShadow: "0 2px 6px rgba(0,0,0,0.7), 0 0 36px rgba(0,0,0,0.75)",
-            fontSize: 96,
-            lineHeight: 1,
-            textWrap: "balance",
-            opacity: rest,
-            transform: `translateX(${(1 - rest) * -30}px)`,
-          }}
-        >
-          {scene.but}
+        <div style={at(split?.but)}>
+          <div style={{ marginTop: split ? 0 : 34 }}>
+            <GoldDivider width={520} progress={but} />
+          </div>
+          <div
+            style={{
+              fontStyle: "italic",
+              fontWeight: 600,
+              fontSize: 168,
+              lineHeight: 1,
+              color: GOLD,
+              opacity: but,
+              filter: `blur(${(1 - but) * 10}px)`,
+            }}
+          >
+            Але
+          </div>
+          <div
+            style={{
+              marginTop: 14,
+              fontWeight: 600,
+              fontSize: 78,
+              lineHeight: 1.05,
+              opacity: rest,
+              transform: `translateY(${(1 - rest) * 24}px)`,
+            }}
+          >
+            {scene.but}
+          </div>
         </div>
       </AbsoluteFill>
+      <AbsoluteFill
+        style={{
+          backgroundColor: GOLD,
+          opacity: 0.18 * (1 - Math.min(1, frame / 4)),
+        }}
+      />
     </AbsoluteFill>
   );
 };
