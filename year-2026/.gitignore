@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+.env
+
+
+# Personal photos and renders: this repository is public
+public/photos/
+out/
