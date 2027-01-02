@@ -1,6 +1,6 @@
 """Збірка: python3 -W ignore fin.py  (потрібні PyMuPDF і Playwright)."""
 import fitz,os,re,subprocess,content
-OUT='Metodychka_Verkhni_formy.pdf'
+OUT='Metodychka_Upgrade_Verkhni_formy.pdf'
 PARTS=['Ніготь і архітектура','Форми та підбір','Робота крок за кроком']
 IDS=re.findall(r'<div class="k">Частина (\d)</div><h2 id="(\w+)">(.*?)</h2>',content.H)
 norm=lambda t:re.sub(r'\s+|\u00ad','',t.replace('‑','-')).lower()
@@ -28,15 +28,15 @@ out.insert_pdf(cov,from_page=1,to_page=1)
 gold=(201/255,169/255,110/255);f=fitz.Font(fontfile='font/m600.ttf');xref=0
 for i in range(1,len(out)-1):
     p=out[i];r=p.rect;txt=p.get_text()
-    isday='верхніформи·частина' in norm(txt)[:60]
+    isday='upgrade:верхніформи·частина' in norm(txt)[:80]
     xref=p.insert_image(r,filename='bg.jpg',overlay=False) if not xref else p.insert_image(r,xref=xref,overlay=False)
     if i in blank or isday:continue
     p.insert_font(fontname='M6',fontfile='font/m600.ttf')
-    L='ВЕРХНІ ФОРМИ  —  KM NAIL ARTIST';x=44;yb=r.height-130
+    L='UPGRADE: ВЕРХНІ ФОРМИ  —  KM NAIL ARTIST';x=44;yb=r.height-130
     p.draw_line((x,70),(x,yb-f.text_length(L,fontsize=6.5)-10),color=gold,width=.5)
     s=f'{i+1:02d}';p.insert_text((x-f.text_length(s,fontsize=10)/2,r.height-96),s,fontname='M6',fontsize=10,color=gold)
     p.insert_text((x+2.3,yb),L,fontname='M6',fontsize=6.5,color=gold,rotate=90)
-out.set_metadata({'title':'Верхні форми — методичка курсу підвищення','author':'Катерина Моруга'})
+out.set_metadata({'title':'Upgrade: Верхні форми — методичка курсу підвищення кваліфікації','author':'Катерина Моруга'})
 out.save(OUT,garbage=3,deflate=True);print(len(out),pg)
 
 fin=fitz.open(OUT);rows=[]
