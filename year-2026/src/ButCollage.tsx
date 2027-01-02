@@ -11,14 +11,16 @@ import { ButScene, doneFrames } from "./content";
 const shade = (alpha: number) => `rgba(0,0,0,${alpha})`;
 const SHADOW = "0 2px 5px rgba(0,0,0,0.9), 0 0 30px rgba(0,0,0,0.8)";
 
-const at = (top?: number): React.CSSProperties => ({
+// The achievement sits on the seam between the two rows of photos
+const DEFAULT_TEXT = { done: 960, but: 1230 };
+const block: React.CSSProperties = {
+  position: "absolute",
+  left: 76,
+  right: 76,
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
-  ...(top === undefined
-    ? {}
-    : { position: "absolute", top, left: 76, right: 76 }),
-});
+};
 
 // Strictly one after another: colour photos, the achievement, colour drains away, «Але»
 export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
@@ -29,7 +31,7 @@ export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
   const done = ramp(frame, 15, 16);
   const but = ramp(frame, turn + 19, 16);
   const rest = ramp(frame, turn + 31, 16);
-  const { split, darkPhotos } = scene;
+  const { darkPhotos, textAt = DEFAULT_TEXT } = scene;
 
   return (
     <AbsoluteFill
@@ -53,18 +55,16 @@ export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
       </AbsoluteFill>
       <AbsoluteFill
         style={{
-          // light while the photos are in colour, darker once «Але» arrives
-          opacity: darkPhotos ? 0.45 + drain * 0.15 : 0.66 + drain * 0.26,
-          background: split
-            ? `linear-gradient(180deg, ${shade(0)} ${split.done - 150}px, ${shade(0.8)} ${split.done + 20}px, ${shade(0.8)} ${split.done + 280}px, ${shade(0)} ${split.done + 420}px, ${shade(0)} ${split.but - 90}px, ${shade(0.85 * drain)} ${split.but + 90}px, ${shade(0.85 * drain)} 1920px)`
-            : `linear-gradient(0deg, ${shade(0.85)} 15%, ${shade(0.8)} 40%, ${shade(0)} 58%)`,
+          opacity: darkPhotos ? 0.75 : 1,
+          background: [
+            `linear-gradient(180deg, ${shade(0)} ${textAt.done - 260}px, ${shade(0.62)} ${textAt.done - 90}px, ${shade(0.62)} ${textAt.done + 90}px, ${shade(0)} ${textAt.done + 260}px)`,
+            `linear-gradient(180deg, ${shade(0)} ${textAt.but - 110}px, ${shade(0.72 * drain)} ${textAt.but + 90}px, ${shade(0.72 * drain)} 1920px)`,
+          ].join(", "),
         }}
       />
       {/* Instagram's own buttons cover the bottom of the frame */}
       <AbsoluteFill
         style={{
-          justifyContent: "flex-end",
-          padding: "0 76px 340px",
           fontFamily: SERIF,
           color: IVORY,
           textAlign: "center",
@@ -72,7 +72,9 @@ export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
           textShadow: SHADOW,
         }}
       >
-        <div style={at(split?.done)}>
+        <div
+          style={{ ...block, top: textAt.done, transform: "translateY(-50%)" }}
+        >
           <div
             style={{
               fontWeight: 600,
@@ -88,16 +90,17 @@ export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
             {scene.done}
           </div>
         </div>
-        <div style={at(split?.but)}>
-          <div style={{ marginTop: split ? 0 : 34 }}>
-            <GoldDivider width={520} progress={but} />
-          </div>
+        <div style={{ ...block, top: textAt.but }}>
+          <GoldDivider width={520} progress={but} />
           <div
             style={{
-              fontStyle: "italic",
               fontWeight: 600,
-              fontSize: 168,
+              fontSize: 138,
               lineHeight: 1,
+              marginTop: 26,
+              letterSpacing: 14,
+              marginRight: -14,
+              textTransform: "uppercase",
               color: GOLD,
               opacity: but,
               filter: `blur(${(1 - but) * 10}px)`,

@@ -4,8 +4,8 @@ export type ButScene = {
   id: string;
   collage: string; // ready 1080×1920 collage
   darkPhotos?: boolean; // shot on black: needs almost no extra shading under the text
-  // moves the two parts of the text off people's faces; distance from the top in pixels
-  split?: { done: number; but: number };
+  // vertical centre of the achievement and top of «Але», when the defaults would cover a face
+  textAt?: { done: number; but: number };
   done: string;
   but: string; // without «Але», which is painted separately
 };
@@ -27,7 +27,7 @@ export const BUT_SCENES: ButScene[] = [
   {
     id: "06",
     collage: "photos/06/collage.webp",
-    split: { done: 660, but: 1270 },
+    textAt: { done: 912, but: 1262 },
     done: "Гучно, шумно та\u00a0весело відсвяткувала 40\u2011річчя в\u00a0рок\u2011стилі",
     but: "вечірка закінчилася викликом швидкої.",
   },

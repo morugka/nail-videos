@@ -8,12 +8,6 @@ loadFont({
   url: staticFile("fonts/Cormorant.ttf"),
   weight: "300 700",
 });
-loadFont({
-  family: SERIF,
-  url: staticFile("fonts/Cormorant-Italic.ttf"),
-  weight: "300 700",
-  style: "italic",
-});
 
 export const GOLD = "#c9a36a";
 export const IVORY = "#f2ece2";
