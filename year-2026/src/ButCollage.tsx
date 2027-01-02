@@ -56,7 +56,7 @@ export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
       <AbsoluteFill
         style={{
           transform: `scale(${1 + kick * 0.025})`,
-          filter: `grayscale(${drain}) contrast(${1 + drain * 0.1}) brightness(${1 - drain * 0.2})`,
+          filter: `grayscale(${drain}) contrast(${1 + drain * 0.1}) brightness(${1 - drain * (scene.darkPhotos ? 0 : 0.2)})`,
         }}
       >
         <Img
@@ -72,7 +72,7 @@ export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
       <AbsoluteFill
         style={{
           // light while the photos are in colour, darker once «Але» arrives
-          opacity: 0.42 + drain * 0.5,
+          opacity: scene.darkPhotos ? 0.2 + drain * 0.2 : 0.42 + drain * 0.5,
           background:
             "linear-gradient(0deg, rgba(11,10,12,0.8) 15%, rgba(11,10,12,0.8) 38%, rgba(11,10,12,0) 58%)",
         }}
@@ -119,6 +119,7 @@ export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
         <div
           style={{
             fontWeight: 600,
+            textShadow: "0 2px 6px rgba(0,0,0,0.7), 0 0 36px rgba(0,0,0,0.75)",
             fontSize: 96,
             lineHeight: 1,
             textWrap: "balance",
