@@ -1,24 +1,38 @@
-"""Crop and gently grade photos: colour and light only, nothing is redrawn."""
+"""Build plain 2x2 collages (1080x1920). Photos are cropped and gently graded, nothing is redrawn."""
 import cv2, numpy as np
 
 P = "public/photos/"
-# source, output, crop (x0, y0, x1, y1 as fractions), output width, gamma, saturation, contrast, warmth
-JOBS = [
-    ("01/1-zakhid.jpg", "01/a-bg.jpg", (0, 0, 1, 1), 1080, 1.0, 1.15, 1.06, 0.0),
-    ("01/3-korop.jpg", "01/b-hero.jpg", (0.09, 0.02, 0.91, 0.56), 1000, 0.92, 1.04, 1.06, -0.01),
-    ("01/4-sitka.jpg", "01/c-net.jpg", (0.28, 0.14, 1, 0.56), 800, 1.0, 1.15, 1.08, 0.02),
-    ("01/2-vohon.jpg", "01/d-fire.jpg", (0.22, 0.29, 0.96, 0.73), 800, 0.85, 1.05, 1.04, 0.0),
-]
-for src, dst, (x0, y0, x1, y1), w, gamma, sat, con, warm in JOBS:
+W, H = 540, 960
+# tiles in reading order: source, crop (centre x, top y, width; fractions), gamma, saturation, contrast, warmth
+COLLAGES = {
+    "01/collage.jpg": [
+        ("01/3-korop.jpg", (0.50, 0.02, 0.90), 0.92, 1.04, 1.06, -0.01),
+        ("01/4-sitka.jpg", (0.62, 0.10, 0.76), 1.0, 1.15, 1.08, 0.02),
+        ("01/1-zakhid.jpg", (0.50, 0.15, 0.85), 0.95, 1.15, 1.06, 0.0),
+        ("01/2-vohon.jpg", (0.56, 0.20, 0.76), 0.85, 1.05, 1.04, 0.0),
+    ],
+}
+
+
+def tile(src, crop, gamma, sat, con, warm):
     im = cv2.imread(P + src)
-    H, W = im.shape[:2]
-    im = im[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]
-    im = cv2.resize(im, (w, round(w * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_LANCZOS4)
+    h, w = im.shape[:2]
+    cx, top, cw = crop
+    tw = int(cw * w)
+    th = int(tw * H / W)
+    x0 = min(max(int(cx * w - tw / 2), 0), w - tw)
+    y0 = int(top * h)
+    assert y0 + th <= h, f"{src}: crop runs past the bottom"
+    im = cv2.resize(im[y0:y0 + th, x0:x0 + tw], (W, H), interpolation=cv2.INTER_LANCZOS4)
     x = (im.astype(np.float32) / 255) ** gamma
     hsv = cv2.cvtColor(x, cv2.COLOR_BGR2HSV)
     hsv[..., 1] = np.clip(hsv[..., 1] * sat, 0, 1)
-    x = cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
-    x = (x - 0.5) * con + 0.5
+    x = (cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR) - 0.5) * con + 0.5
     x *= np.array([1 - warm, 1, 1 + warm], np.float32)
-    x += 0.3 * (x - cv2.GaussianBlur(x, (0, 0), 1.6))
-    cv2.imwrite(P + dst, (np.clip(x, 0, 1) * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
+    x += 0.25 * (x - cv2.GaussianBlur(x, (0, 0), 1.4))
+    return (np.clip(x, 0, 1) * 255).astype(np.uint8)
+
+
+for dst, jobs in COLLAGES.items():
+    a, b, c, d = (tile(*j) for j in jobs)
+    cv2.imwrite(P + dst, np.vstack([np.hstack([a, b]), np.hstack([c, d])]), [cv2.IMWRITE_JPEG_QUALITY, 94])

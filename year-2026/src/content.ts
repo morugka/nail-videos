@@ -1,19 +1,8 @@
 export const FPS = 30;
 
-// One photo laid on top of the background; position and size in pixels of the 1080×1920 frame
-export type Print = {
-  src: string;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  tilt: number;
-};
-
 export type ButScene = {
   id: string;
-  background: string;
-  prints: Print[];
+  collage: string; // ready 1080×1920 collage
   done: string;
   but: string; // without «Але», which is painted separately
 };
@@ -21,28 +10,15 @@ export type ButScene = {
 export const BUT_SCENES: ButScene[] = [
   {
     id: "01",
-    background: "photos/01/a-bg.jpg",
-    prints: [
-      { src: "photos/01/c-net.jpg", x: 640, y: 170, w: 390, h: 400, tilt: 3 },
-      {
-        src: "photos/01/d-fire.jpg",
-        x: 630,
-        y: 560,
-        w: 390,
-        h: 400,
-        tilt: -2.5,
-      },
-      {
-        src: "photos/01/b-hero.jpg",
-        x: 50,
-        y: 150,
-        w: 610,
-        h: 830,
-        tilt: -1.5,
-      },
-    ],
+    collage: "photos/01/collage.jpg",
     done: "Спіймала першого в житті коропа",
     but: "випадково.",
+  },
+  {
+    id: "10",
+    collage: "photos/10/collage.webp",
+    done: "Майже тиждень жила у Львові",
+    but: "більшу частину часу провела в готелі.",
   },
 ];
 
