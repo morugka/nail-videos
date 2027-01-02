@@ -86,6 +86,7 @@ export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
               lineHeight: 1.1,
               letterSpacing: 3,
               fontVariantNumeric: "lining-nums",
+              whiteSpace: "pre-line",
               textTransform: "uppercase",
               opacity: done,
               transform: `translateY(${(1 - done) * 30}px)`,

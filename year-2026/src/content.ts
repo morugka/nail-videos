@@ -22,7 +22,7 @@ export const BUT_SCENES: ButScene[] = [
     collage: "photos/03/collage.jpg",
     darkPhotos: true,
     textAt: { done: 915, but: 1335, shadeFrom: 1040 },
-    done: "Запустила два офлайн\u2011курси: базовий та\u00a0підвищення кваліфікації",
+    done: "Запустила\nдва офлайн\u2011курси:\nбазовий та\u00a0підвищення\nкваліфікації",
     but: "мені досі страшно.",
   },
   {
