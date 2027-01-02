@@ -5,7 +5,7 @@ export type ButScene = {
   collage: string; // ready 1080×1920 collage
   darkPhotos?: boolean; // shot on black: needs almost no extra shading under the text
   // vertical centre of the achievement and top of «Але», when the defaults would cover a face
-  textAt?: { done: number; but: number };
+  textAt?: { done: number; but: number; shadeFrom?: number };
   done: string;
   but: string; // without «Але», which is painted separately
 };
@@ -16,6 +16,14 @@ export const BUT_SCENES: ButScene[] = [
     collage: "photos/01/collage.jpg",
     done: "Спіймала першого в житті коропа",
     but: "випадково.",
+  },
+  {
+    id: "03",
+    collage: "photos/03/collage.jpg",
+    darkPhotos: true,
+    textAt: { done: 915, but: 1335, shadeFrom: 1040 },
+    done: "Запустила два офлайн\u2011курси: базовий та\u00a0підвищення кваліфікації",
+    but: "мені досі страшно.",
   },
   {
     id: "04",

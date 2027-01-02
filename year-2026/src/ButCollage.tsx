@@ -12,7 +12,7 @@ const shade = (alpha: number) => `rgba(0,0,0,${alpha})`;
 const SHADOW = "0 2px 5px rgba(0,0,0,0.9), 0 0 30px rgba(0,0,0,0.8)";
 
 // The achievement sits on the seam between the two rows of photos
-const DEFAULT_TEXT = { done: 960, but: 1230 };
+const DEFAULT_TEXT: NonNullable<ButScene["textAt"]> = { done: 960, but: 1230 };
 const block: React.CSSProperties = {
   position: "absolute",
   left: 76,
@@ -32,6 +32,9 @@ export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
   const but = ramp(frame, turn + 19, 16);
   const rest = ramp(frame, turn + 31, 16);
   const { darkPhotos, textAt = DEFAULT_TEXT } = scene;
+
+  // where the darkening under «Але» starts
+  const shadeFrom = textAt.shadeFrom ?? textAt.but - 110;
 
   return (
     <AbsoluteFill
@@ -58,7 +61,7 @@ export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
           opacity: darkPhotos ? 0.75 : 1,
           background: [
             `linear-gradient(180deg, ${shade(0)} ${textAt.done - 260}px, ${shade(0.62)} ${textAt.done - 90}px, ${shade(0.62)} ${textAt.done + 90}px, ${shade(0)} ${textAt.done + 260}px)`,
-            `linear-gradient(180deg, ${shade(0)} ${textAt.but - 110}px, ${shade(0.72 * drain)} ${textAt.but + 90}px, ${shade(0.72 * drain)} 1920px)`,
+            `linear-gradient(180deg, ${shade(0)} ${shadeFrom}px, ${shade(0.72 * drain)} ${shadeFrom + (textAt.shadeFrom ? 40 : 200)}px, ${shade(0.72 * drain)} 1920px)`,
           ].join(", "),
         }}
       />
@@ -78,7 +81,8 @@ export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
           <div
             style={{
               fontWeight: 600,
-              fontSize: scene.done.length > 45 ? 64 : 76,
+              fontSize:
+                scene.done.length > 58 ? 56 : scene.done.length > 45 ? 64 : 76,
               lineHeight: 1.1,
               letterSpacing: 3,
               fontVariantNumeric: "lining-nums",
