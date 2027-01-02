@@ -20,15 +20,15 @@ const at = (top?: number): React.CSSProperties => ({
     : { position: "absolute", top, left: 76, right: 76 }),
 });
 
-// The collage is in colour until «Але», then it quietly fades to black and white
+// Strictly one after another: colour photos, the achievement, colour drains away, «Але»
 export const ButCollage: React.FC<{ scene: ButScene }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const turn = doneFrames(scene);
-  const drain = ramp(frame, turn, 18);
-  const done = ramp(frame, 5, 16);
-  const but = ramp(frame, turn + 4, 16);
-  const rest = ramp(frame, turn + 14, 16);
+  const drain = ramp(frame, turn, 20);
+  const done = ramp(frame, 15, 16);
+  const but = ramp(frame, turn + 19, 16);
+  const rest = ramp(frame, turn + 31, 16);
   const { split, darkPhotos } = scene;
 
   return (

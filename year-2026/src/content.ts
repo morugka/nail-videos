@@ -55,7 +55,7 @@ export const BUT_SCENES: ButScene[] = [
 
 const words = (s: string) => s.split(/\s+/).length;
 export const doneFrames = (s: ButScene) =>
-  Math.round(Math.max(2.6, 0.9 + 0.26 * words(s.done)) * FPS);
+  Math.round(Math.max(2.8, 1.2 + 0.26 * words(s.done)) * FPS);
 export const butFrames = (s: ButScene) =>
-  Math.round((1.7 + 0.26 * words(s.but)) * FPS);
+  Math.round((2.3 + 0.26 * words(s.but)) * FPS);
 export const sceneFrames = (s: ButScene) => doneFrames(s) + butFrames(s);
